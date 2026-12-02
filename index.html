@@ -3,10 +3,2051 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>RAMIFY Research Hub</title>
-  <meta http-equiv="refresh" content="0; url=./site/">
+  <style id="hub-styles">
+    :root {
+      --ink: #252032; --muted: #615b6d; --line: #e9e4ed; --surface: #fff;
+      --canvas: #f8f7fa; --berry: #312341; --berry-dark: #23192e;
+      --purple: #633c83; --purple-bg: #f0e7f7; --coral: #f8ac9c;
+      --green: #246149; --green-bg: #e6f2e9; --amber: #80501a; --amber-bg: #fff0d9;
+      --shadow: 0 2px 3px #27203b04, 0 12px 36px #27203b05;
+      font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink); background: var(--canvas); font-size: 15px; line-height: 1.48;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button[disabled] { opacity: .55; cursor: default; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #ab70cc; outline-offset: 3px; }
+    :where(h1, h2, h3, p, td, .row-title) { overflow-wrap: anywhere; }
+    .icon { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .skip { position: fixed; top: 8px; left: 8px; z-index: 9; transform: translateY(-160%); background: white; padding: 10px; }
+    .skip:focus { transform: none; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 224px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--berry-dark); color: #f7eef9; padding: 30px 16px 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px; margin-bottom: 44px; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto; color: #321f3b; background: #f4c3c2; border-radius: 12px; }
+    .brand-mark .icon { width: 24px; height: 24px; }
+    .brand strong { display: block; font-size: 17px; letter-spacing: .14em; font-weight: 750; }
+    .brand small { display: block; font-size: 11px; color: #d6c7df; }
+    .nav { display: grid; gap: 5px; }
+    .nav a, .side-button { min-height: 45px; display: flex; align-items: center; gap: 11px; border-radius: 9px; padding: 0 11px; color: #e0d5e7; font-size: 14px; font-weight: 550; }
+    .nav a:hover, .side-button:hover { background: #ffffff12; color: white; }
+    .nav a[aria-current] { background: #493453; color: #ffe3e0; }
+    .nav a[aria-current]::after { content: ''; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+    .side-end { display: grid; gap: 12px; margin-top: auto; }
+    .side-card { display: grid; gap: 5px; padding: 13px 12px; color: #e2d6e8; border: 1px solid #594664; border-radius: 11px; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .side-card strong { color: white; font-size: 12px; }
+    .side-button { border: 0; background: none; text-align: left; width: 100%; }
+    .side-button[hidden] { display: none; }
+    .workspace { min-width: 0; }
+    .topbar { height: 67px; padding: 0 clamp(18px, 3vw, 48px); display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .top-title { display: flex; align-items: center; gap: 11px; font-weight: 650; font-size: 14px; }
+    .top-title .icon { color: var(--purple); }
+    .row-actions, .actions, .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; background: #f0e6f7; color: var(--purple); font-size: 11px; font-weight: 800; border-radius: 50%; }
+    main { max-width: 1530px; margin: auto; padding: 30px clamp(18px, 3vw, 48px) 48px; }
+    .pagehead { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 20px; }
+    .pagehead h1 { font-size: clamp(26px, 3.5vw, 38px); letter-spacing: -.05em; line-height: 1.08; }
+    .pagehead p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(245px, 1fr); position: relative; overflow: hidden; min-height: 244px; border-radius: 19px; border: 1px solid #eadde9; background: linear-gradient(108deg,#f8edf0 2%,#f4e9f6 57%,#eae0f2 100%); }
+    .hero-copy { z-index: 1; padding: clamp(22px, 3.2vw, 38px); align-self: center; }
+    .hero-date { display: flex; align-items: center; gap: 8px; color: #654c6e; font-weight: 650; font-size: 12px; }
+    .hero-date .icon { width: 16px; height: 16px; }
+    .hero h2 { font-size: clamp(33px, 4.4vw, 63px); letter-spacing: -.065em; font-weight: 730; line-height: 1.05; margin: 10px 0; }
+    .hero p { color: #5c4d68; max-width: 48ch; font-size: 14px; }
+    .hero .button { margin-top: 18px; }
+    .hero canvas { width: 100%; height: 100%; position: absolute; inset: 0 0 0 auto; max-width: 48%; pointer-events: none; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #ded6e5; background: var(--surface); color: var(--ink); border-radius: 9px; min-height: 36px; padding: 7px 12px; font-size: 13px; font-weight: 650; line-height: 1.35; }
+    .button:hover { background: #f6f1f8; border-color: #cbbbd4; }
+    .button .icon { width: 16px; height: 16px; }
+    .button.primary { background: var(--berry); border-color: var(--berry); color: white; }
+    .button.primary:hover { background: #493455; }
+    .button.text { background: transparent; border-color: transparent; color: var(--purple); padding-inline: 5px; }
+    .button.text:hover { background: var(--purple-bg); }
+    .button.danger { color: #a33146; }
+    .button.square { padding: 6px; width: 36px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .metric, .panel, .lane, .milestone, .experiment { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+    .metric { display: block; min-height: 116px; padding: 14px; }
+    a.metric:hover { border-color: #cdbbd6; }
+    .metric-head { display: flex; align-items: center; gap: 9px; color: var(--muted); font-weight: 650; font-size: 12px; }
+    .metric-icon { display: inline-grid; width: 29px; height: 29px; place-items: center; background: var(--purple-bg); color: var(--purple); border-radius: 8px; flex-shrink: 0; }
+    .metric-icon.green { background: var(--green-bg); color: var(--green); }
+    .metric-icon.amber { background: var(--amber-bg); color: var(--amber); }
+    .metric-icon.coral { background: #fce8e6; color: #903f43; }
+    .metric-icon .icon { width: 16px; height: 16px; }
+    .metric-value { margin: 7px 0 1px; font-size: clamp(23px, 2.5vw, 34px); font-weight: 740; line-height: 1.08; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .metric small, .muted { color: var(--muted); font-size: 12px; }
+    .progress { height: 5px; background: #ede6f1; border-radius: 12px; margin-top: 10px; overflow: hidden; }
+    .progress span { display: block; height: 100%; background: #8655a2; border-radius: inherit; }
+    .overview-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 15px; align-items: start; }
+    .stack { display: grid; gap: 15px; align-content: start; min-width: 0; }
+    .panel { min-width: 0; overflow: hidden; }
+    .panel-head { padding: 14px 16px; min-height: 61px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .panel-head h2 { font-size: 17px; font-weight: 710; letter-spacing: -.028em; }
+    .panel-body { padding: 0 16px 16px; }
+    .rows { padding: 0 16px 5px; }
+    .list-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 0; min-height: 56px; border-top: 1px solid #eee9f1; }
+    .list-row .row-title { display: block; font-weight: 650; font-size: 13px; }
+    button.row-title { padding: 0; border: 0; background: transparent; text-align: left; color: inherit; }
+    button.row-title:hover { text-decoration: underline; }
+    .row-symbol { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 8px; background: #f4eef8; color: var(--purple); }
+    .row-symbol .icon { width: 15px; height: 15px; }
+    .milestone-rows { padding: 0 16px 12px; }
+    .timeline-row { display: grid; grid-template-columns: 13px 62px minmax(0, 1fr); align-items: start; gap: 9px; padding: 9px 0; font-size: 13px; }
+    .timeline-dot { width: 9px; height: 9px; margin: 5px 2px 0; border-radius: 50%; border: 2px solid #a681b8; position: relative; }
+    .timeline-row:not(:last-child) .timeline-dot::after { content: ''; position: absolute; top: 10px; left: 2px; width: 1px; height: 23px; background: #e6dcea; }
+    .timeline-row strong { font-weight: 670; }
+    .timeline-date { font-size: 12px; font-weight: 670; color: var(--purple); }
+    .badge { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; width: max-content; font-size: 11px; font-weight: 690; padding: 3px 8px; border-radius: 6px; background: #efedf2; color: #61596d; }
+    .badge.done { background: var(--green-bg); color: var(--green); }
+    .badge.waiting { background: var(--amber-bg); color: var(--amber); }
+    .badge.active { background: var(--purple-bg); color: var(--purple); }
+    .info { border-left: 3px solid #c7add5; background: #f1ebf6; padding: 10px 13px; border-radius: 0 7px 7px 0; color: #574463; font-size: 13px; }
+    .info + .info { margin-top: 8px; }
+    .empty { color: var(--muted); padding: 16px; font-size: 13px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 17px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .tabs a { border-radius: 8px; padding: 7px 11px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .tabs a[aria-current] { color: var(--purple); background: var(--purple-bg); }
+    .toolbar { margin-bottom: 14px; }
+    .toolbar input { width: min(280px, 100%); }
+    .form-control, input:not([type=checkbox]), select, textarea { background: white; padding: 8px 10px; border: 1px solid #dcd4e4; border-radius: 8px; min-width: 0; color: var(--ink); }
+    textarea { resize: vertical; min-height: 82px; }
+    .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .lane { background: #f3f0f6; padding: 10px; align-self: start; min-height: 160px; }
+    .lane.drag-target { outline: 2px solid #a17db8; outline-offset: -2px; }
+    .lane-head { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 3px 2px 10px; }
+    .lane-head h3 { font-size: 13px; }
+    .lane-head b { min-width: 24px; text-align: center; background: #e6deed; border-radius: 6px; font-size: 11px; color: #564466; }
+    .task-card { display: grid; gap: 8px; margin-bottom: 7px; background: white; padding: 11px; border: 1px solid var(--line); border-radius: 9px; }
+    .task-card:last-child { margin-bottom: 0; }
+    .task-card button { text-align: left; }
+    .task-card .row-title { font-weight: 660; font-size: 13px; }
+    .task-meta { display: flex; gap: 5px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .task-card select { font-size: 11px; width: 100%; padding: 5px; }
+    .milestone-list, .card-list { display: grid; gap: 9px; }
+    .milestone { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; gap: 13px; align-items: start; padding: 13px 15px; }
+    .milestone-date { font-weight: 750; letter-spacing: -.03em; color: var(--purple); font-size: 19px; line-height: 1.18; }
+    .milestone h3, .experiment h3 { font-size: 15px; letter-spacing: -.02em; }
+    .milestone p, .experiment p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .experiment { padding: 14px; }
+    .experiment header { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .experiment dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 0; }
+    .experiment dt { font-size: 11px; font-weight: 710; color: var(--purple); }
+    .experiment dd { margin: 2px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+    .table-wrap { overflow: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; font-size: 13px; }
+    th, td { padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+    th { background: #f6f2f8; color: #51475e; font-weight: 680; }
+    .hours-nav { justify-content: space-between; }
+    .report-list { display: grid; gap: 9px; }
+    .report { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 15px; }
+    .report h3 { font-size: 14px; }
+    .report-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 5px; }
+    .report .button { white-space: nowrap; }
+    .time-summary { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 15px; }
+    .time-summary .panel { min-width: 0; }
+    .time-scale { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+    .time-scale span { display: inline-flex; gap: 5px; align-items: center; }
+    .time-scale i { display: inline-block; width: 12px; height: 5px; border-radius: 2px; background: #e5daed; }
+    .time-scale span:first-child i { background: #8655a2; }
+    .time-line { display: grid; grid-template-columns: 94px minmax(20px, 1fr) 102px; gap: 8px; align-items: center; border-bottom: 1px solid #f0ecf3; padding: 6px 0; font-size: 12px; }
+    .time-line:last-child { border-bottom: 0; }
+    .time-line.current { color: var(--purple); background: #f8f3fa; border-radius: 5px; }
+    .time-line.current > :first-child { font-weight: 700; }
+    .time-line strong { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+    .time-line small { font-weight: 500; color: var(--muted); }
+    .time-line .period-pick { text-align: left; background: none; border: 0; padding: 1px 0; color: var(--purple); font-weight: 670; }
+    .time-line .period-pick:hover { text-decoration: underline; }
+    .time-track { height: 8px; position: relative; background: #f6f2f8; border-radius: 4px; }
+    .time-track i, .time-track b { display: block; position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: #e5daed; }
+    .time-track b { background: #8655a2; }
+    .time-track b.over { background: #a55d28; }
+    .category-row { margin: 10px 0 13px; }
+    .category-row .category-label { display: flex; gap: 6px; justify-content: space-between; align-items: center; font-size: 13px; }
+    .category-row .category-label strong { white-space: nowrap; }
+    .category-row .progress { margin-top: 5px; }
+    .session-notes { min-width: 180px; }
+    .session-notes p + p { margin-top: 5px; }
+    .session-action { width: 1%; text-align: right; white-space: nowrap; }
+    .session-action .button { min-width: 74px; gap: 6px; padding-inline: 10px; white-space: nowrap; overflow-wrap: normal; color: var(--purple); background: #faf6fc; border-color: #e6daec; }
+    .session-action .button:hover { background: #f0e7f4; border-color: #cbbbd4; }
+    .session-action .icon { flex: none; }
+    .record-details { display: grid; grid-template-columns: 115px minmax(0, 1fr); gap: 9px; margin: 0; }
+    .record-details dt { color: var(--muted); font-size: 12px; font-weight: 650; }
+    .record-details dd { margin: 0; }
+    .record-details a { text-decoration: underline; color: var(--purple); }
+    .record-json { overflow: auto; background: #f3edf7; border-radius: 8px; padding: 12px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .read-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .decision-note { margin-top: 9px; }
+    dialog { border: 1px solid #e5dce9; border-radius: 16px; padding: 0; width: min(590px, calc(100vw - 24px)); max-height: calc(100dvh - 30px); box-shadow: 0 24px 90px #25182f4d; color: var(--ink); }
+    dialog::backdrop { background: #241e32a1; }
+    .dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { letter-spacing: -.025em; font-size: 21px; }
+    .dialog-body { display: grid; gap: 11px; padding: 15px 18px; }
+    .dialog-foot { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; padding: 12px 18px; background: #faf8fb; border-top: 1px solid var(--line); }
+    .dialog-foot .danger { margin-right: auto; }
+    .field { display: grid; gap: 4px; min-width: 0; }
+    .field > span { color: #4b4157; font-size: 12px; font-weight: 670; }
+    .fields-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .dialog-body .error { color: #9b2940; font-size: 13px; }
+    .toast { position: fixed; z-index: 5; max-width: min(420px, calc(100% - 30px)); right: 17px; bottom: 17px; }
+    .toast:not(:empty) { background: var(--berry-dark); color: white; padding: 10px 13px; border-radius: 8px; box-shadow: var(--shadow); }
+    @media (max-width: 1120px) { .shell { grid-template-columns: 190px minmax(0, 1fr); } .sidebar { padding-inline: 12px; } .hero h2 { font-size: clamp(36px, 4.7vw, 55px); } }
+    @media (max-width: 890px) { .shell { grid-template-columns: 68px minmax(0, 1fr); } .sidebar { padding-inline: 9px; } .brand { padding: 0; justify-content: center; } .brand-text, .sidebar .nav span, .side-button span, .side-card, .nav a[aria-current]::after { display: none; } .nav a, .side-button { justify-content: center; padding: 0; } .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .shell { display: block; } .sidebar { position: static; height: auto; padding: 12px; flex-direction: row; gap: 8px; align-items: center; justify-content: space-between; } .nav { grid-auto-flow: column; gap: 4px; } .nav a, .side-button { min-width: 34px; min-height: 37px; } .brand { margin: 0; } .brand-mark { width: 35px; height: 35px; } .side-end { margin: 0; } .topbar { height: 55px; padding-inline: 12px; } .avatar { display: none; } main { padding: 16px 12px 27px; } .hero { display: block; min-height: 0; } .hero-copy { padding: 18px; } .hero h2 { max-width: 80%; font-size: clamp(30px,7vw,47px); } .hero p { max-width: 29ch; } .hero canvas { max-width: 49%; opacity: .58; } .overview-grid { grid-template-columns: 1fr; } .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; } .metric { min-height: 103px; padding: 10px; } .pagehead { align-items: start; flex-wrap: wrap; } .milestone { grid-template-columns: 67px minmax(0,1fr); } .milestone > .row-actions { grid-column: 2; } .milestone-date { font-size: 16px; } }
+    @media (max-width: 680px) {
+      .nav a { flex-direction: column; gap: 4px; min-width: 38px; min-height: 43px; }
+      .sidebar .nav span { display: block; font-size: 0; line-height: 1; }
+      .sidebar .nav span::before { content: attr(data-short); font-size: 9px; }
+      .hero canvas { max-width: 39%; opacity: .43; }
+      .overview-grid > .stack { display: contents; }
+      .overview-grid > .stack:nth-child(2) > :first-child { order: -1; }
+      .time-summary { grid-template-columns: 1fr; gap: 10px; }
+      .report .row-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 430px) { .report { grid-template-columns: 1fr; } .time-line { grid-template-columns: 84px minmax(12px, 1fr) 90px; gap: 5px; font-size: 11px; } .sidebar .nav { gap: 2px; } .sidebar .nav a { min-width: 31px; } }
+    @media (max-width: 360px) { .nav { gap: 1px; } .board, .fields-2 { grid-template-columns: 1fr; } .top-title > .icon { display: none; } .list-row { gap: 6px; } }
+  </style>
 </head>
 <body>
-  <p><a href="./site/">Open RAMIFY Research Hub</a></p>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#overview" aria-label="RAMIFY overview"><span class="brand-mark" id="brand-mark"></span><span class="brand-text"><strong>RAMIFY</strong><small>Research Hub</small></span></a>
+      <nav class="nav" id="navigation" aria-label="Main"></nav>
+      <div class="side-end">
+        <div class="side-card"><strong>Research period</strong><span>24 Nov 2026 – 24 Mar 2027</span></div>
+        <a class="side-button" href="#backup" aria-label="Backup and publish" id="backup-link"></a>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="top-title" id="top-title"></div>
+        <span class="avatar" aria-label="Billal Shishir">BS</span>
+      </header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <input type="file" id="backup-import" accept="application/json,.json" hidden>
+  <script id="seed" type="application/json">
+{
+  "version": 6,
+  "tasks": [
+    {
+      "id": "RAM-001",
+      "title": "Review David’s reference documents",
+      "status": "Done",
+      "priority": "Normal",
+      "due": "2026-12-02",
+      "completed": "2026-12-01",
+      "notes": "Six new references reviewed. See the private archive.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-002",
+      "title": "Prepare the Research Matrix and Gantt",
+      "status": "Done",
+      "priority": "Normal",
+      "due": "2026-11-26",
+      "completed": "2026-11-26",
+      "notes": "Initial planning files prepared in Week 1.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-003",
+      "title": "Inspect the synthetic honey files",
+      "status": "Done",
+      "priority": "Normal",
+      "due": "2026-12-02",
+      "completed": "2026-12-01",
+      "notes": "Files and lot IDs checked. Graph test still to run.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-004",
+      "title": "Confirm the claim, market and permitted sources",
+      "status": "Waiting",
+      "priority": "High",
+      "due": "2026-12-03",
+      "completed": "",
+      "notes": "David to confirm the first claim family and what can be included in the corpus.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-005",
+      "title": "Get access to the private repository",
+      "status": "Waiting",
+      "priority": "High",
+      "due": "2026-11-30",
+      "completed": "",
+      "notes": "The agreement listed 30 November. No invite was found on 1 December.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-006",
+      "title": "Get one approved real lab report",
+      "status": "Waiting",
+      "priority": "High",
+      "due": "",
+      "completed": "",
+      "notes": "Ask for a searchable report plus batch and sample IDs. Delivery date is open.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-007",
+      "title": "Send the Week 2 report",
+      "status": "To do",
+      "priority": "High",
+      "due": "2026-12-03",
+      "completed": "",
+      "notes": "Due Thursday at 11:59 pm Hobart time. Use actual work, results and logged hours.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-008",
+      "title": "Design the first graph records",
+      "status": "To do",
+      "priority": "High",
+      "due": "2026-12-03",
+      "completed": "",
+      "notes": "Keep product, batch, sample, claim, issuer and source page distinct.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-009",
+      "title": "Build the sample graph and check the recall",
+      "status": "To do",
+      "priority": "High",
+      "due": "2026-12-03",
+      "completed": "",
+      "notes": "Check the matching batch and an unaffected batch with the same product ID. Record actual results.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-010",
+      "title": "Compare storage options",
+      "status": "To do",
+      "priority": "High",
+      "due": "2026-12-03",
+      "completed": "",
+      "notes": "Try Omnigraph within the planned time. Keep SQLite with typed JSON as the fallback.",
+      "evidence": ""
+    },
+    {
+      "id": "RAM-JSON-DRAFT",
+      "title": "Prepare the JSON examples for Nomaan",
+      "status": "To do",
+      "priority": "High",
+      "due": "2026-12-10",
+      "completed": "",
+      "notes": "Draft the examples before the proposed 13 December review. Link the discussion to the draft record format.",
+      "evidence": ""
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M-001",
+      "title": "Scope, corpus and storage decision",
+      "start": "2026-11-24",
+      "due": "2026-12-03",
+      "status": "In progress",
+      "notes": "Confirm the first claim and a realistic corpus. The preparation window ends 7 December."
+    },
+    {
+      "id": "M-002",
+      "title": "First prototype and reviewed JSON demo",
+      "start": "2026-12-08",
+      "due": "2026-12-17",
+      "status": "To do",
+      "notes": "Process one source, inspect the supporting text, correct an error and export reviewed JSON."
+    },
+    {
+      "id": "M-003",
+      "title": "AI extraction baseline",
+      "start": "2026-12-22",
+      "due": "2027-01-04",
+      "status": "To do",
+      "notes": "Use a fixed record format. Keep method settings and examples of early errors."
+    },
+    {
+      "id": "M-004",
+      "title": "AI extraction with extra checks",
+      "start": "2027-01-05",
+      "due": "2027-01-18",
+      "status": "To do",
+      "notes": "Compare the three methods on development documents."
+    },
+    {
+      "id": "M-005",
+      "title": "Dated change and method selection",
+      "start": "2027-01-19",
+      "due": "2027-01-28",
+      "status": "To do",
+      "notes": "Keep the earlier record visible and show what changed and when."
+    },
+    {
+      "id": "M-006",
+      "title": "Evaluation setup and independent label check",
+      "start": "2027-02-02",
+      "due": "2027-02-11",
+      "status": "To do",
+      "notes": "Agree the test setup and check labels. The testing window ends 15 February."
+    },
+    {
+      "id": "M-007",
+      "title": "Final testing on reserved documents",
+      "start": "2027-02-16",
+      "due": "2027-03-01",
+      "status": "To do",
+      "notes": "Measure accuracy, preparation time, review effort and cost."
+    },
+    {
+      "id": "M-008",
+      "title": "Draft report and independent run",
+      "start": "2027-03-02",
+      "due": "2027-03-15",
+      "status": "To do",
+      "notes": "Ask someone else to follow the install and run instructions."
+    },
+    {
+      "id": "M-009",
+      "title": "Final demo and handover",
+      "start": "2027-03-16",
+      "due": "2027-03-24",
+      "status": "To do",
+      "notes": "Deliver the research report, code, approved records, schemas, results and instructions."
+    },
+    {
+      "id": "M-FORMAT",
+      "title": "Review the draft JSON with Nomaan",
+      "start": "2026-12-08",
+      "due": "2026-12-13",
+      "status": "To do",
+      "notes": "Proposed review target. Compare one reviewed record, one held for review and one dated change. Record open questions for the 17 December demo."
+    },
+    {
+      "id": "M-METHOD-REVIEW",
+      "title": "Review method errors and review time",
+      "start": "2027-01-14",
+      "due": "2027-01-14",
+      "status": "To do",
+      "notes": "Compare the three extraction methods on development documents. Use error examples and review time to decide the next tests."
+    }
+  ],
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "title": "Match a recall to the affected batch",
+      "method": "Synthetic graph check",
+      "status": "Planned",
+      "date": "",
+      "expected": "A recall attaches to the record with the matching product and lot.",
+      "actual": "",
+      "evidence": "",
+      "notes": "Keep these results separate from real-document tests.",
+      "question": "RQ03",
+      "dataset": "Synthetic"
+    },
+    {
+      "id": "EXP-002",
+      "title": "Keep the other batch unaffected",
+      "method": "Synthetic graph check",
+      "status": "Planned",
+      "date": "",
+      "expected": "The recall does not attach to a different lot with the same product ID.",
+      "actual": "",
+      "evidence": "",
+      "notes": "Keep these results separate from real-document tests.",
+      "question": "RQ03",
+      "dataset": "Synthetic"
+    },
+    {
+      "id": "EXP-003",
+      "title": "Flag missing lab evidence and event time",
+      "method": "Synthetic graph check",
+      "status": "Planned",
+      "date": "",
+      "expected": "No measurement or effective date is filled in when it is missing in the input.",
+      "actual": "",
+      "evidence": "",
+      "notes": "Keep these results separate from real-document tests.",
+      "question": "RQ08",
+      "dataset": "Synthetic"
+    },
+    {
+      "id": "EXP-SCOPE",
+      "title": "Keep a lab result at sample scope",
+      "question": "RQ03",
+      "dataset": "Synthetic",
+      "method": "Source scope check",
+      "status": "Planned",
+      "date": "",
+      "expected": "The result belongs to the tested sample. Link to the batch only when the source supports the link.",
+      "actual": "",
+      "evidence": "",
+      "notes": "Compare a report with an explicit batch link and one with a missing link."
+    },
+    {
+      "id": "EXP-CITE",
+      "title": "Catch a citation to the wrong table row",
+      "question": "RQ05",
+      "dataset": "Synthetic",
+      "method": "Source inspection",
+      "status": "Planned",
+      "date": "",
+      "expected": "A reviewer can spot a value linked to the wrong sample row. Hold the claim for review and keep the reason.",
+      "actual": "",
+      "evidence": "",
+      "notes": "Include a correct citation as a control. Check the value, original unit and signs such as less than."
+    },
+    {
+      "id": "EXP-CHANGE",
+      "title": "Keep earlier evidence after a dated change",
+      "question": "RQ09",
+      "dataset": "Synthetic",
+      "method": "Before-and-after check",
+      "status": "Planned",
+      "date": "",
+      "expected": "Link the change to the named claim, keep the previous record and leave unrelated claims unaffected.",
+      "actual": "",
+      "evidence": "",
+      "notes": "Check the date stated in the source separately from the date the change was recorded."
+    }
+  ],
+  "hours": [
+    {
+      "id": "H-NOV25-ORGANISE",
+      "date": "2026-11-25",
+      "title": "Organised the research documents and started reviewing them",
+      "output": "Sorted the project plan, background papers and diagrams.",
+      "evidence": "https://drive.google.com/file/d/1RSXi9ESRk-rPCSbbQRpUnckfrkU-Huvq/view?usp=drivesdk",
+      "category": "Source review and labelling",
+      "hours": 3,
+      "timeEntry": "Estimate"
+    },
+    {
+      "id": "H-NOV26-MEETING",
+      "date": "2026-11-26",
+      "title": "Met David at 5 pm to discuss the research project",
+      "startTime": "17:00",
+      "output": "Discussed the research plan and access to the remaining documents.",
+      "evidence": "https://drive.google.com/file/d/1RSXi9ESRk-rPCSbbQRpUnckfrkU-Huvq/view?usp=drivesdk",
+      "category": "Meetings and reporting",
+      "hours": 2,
+      "timeEntry": "Estimate"
+    },
+    {
+      "id": "H-NOV27-REVIEW",
+      "date": "2026-11-27",
+      "title": "Read and analysed the research documents in detail",
+      "category": "Source review and labelling",
+      "hours": null,
+      "timeEntry": "Pending"
+    },
+    {
+      "id": "H-DEC01-HUB",
+      "date": "2026-12-01",
+      "title": "Built the project hub for David",
+      "output": "Initial project dashboard and work views.",
+      "evidence": "Project Hub website",
+      "category": "Development",
+      "hours": null,
+      "timeEntry": "Pending"
+    },
+    {
+      "id": "H-DEC02-HUB",
+      "date": "2026-12-02",
+      "title": "Updated the hub, mentor view and reporting tools",
+      "output": "Updated report tracking and timesheet views.",
+      "evidence": "Project Hub website",
+      "category": "Development",
+      "hours": null,
+      "timeEntry": "Pending"
+    },
+    {
+      "id": "H-DEC02-PRIVATE-HOSTING",
+      "date": "2026-12-02",
+      "title": "Set up private hosting for the research Hub",
+      "category": "Development",
+      "hours": null,
+      "timeEntry": "Pending",
+      "output": "Worked with Codex to connect the private GitHub repo to Cloudflare and publish the Hub with email-code access for Billal and David.",
+      "wentWell": "Verified that the home page and the direct HTML link both require sign-in.",
+      "evidence": "https://ramify-project-hub.shishir73ahmed.workers.dev/"
+    }
+  ],
+  "reports": [
+    {
+      "id": "REP-001",
+      "title": "Week 1 progress report",
+      "due": "2026-11-26",
+      "status": "Submitted",
+      "sentOn": "2026-11-26",
+      "sentTime": "23:07",
+      "driveLink": "https://drive.google.com/file/d/1RSXi9ESRk-rPCSbbQRpUnckfrkU-Huvq/view?usp=drivesdk"
+    },
+    {
+      "id": "REP-002",
+      "title": "Week 2 progress report",
+      "due": "2026-12-03",
+      "status": "Draft",
+      "sentOn": "",
+      "sentTime": "",
+      "driveLink": ""
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "title": "Week 1 meeting",
+      "date": "2026-11-26",
+      "status": "Closed",
+      "notes": "Discussed the research plan and the remaining confidential materials. Confirm the allowed sources when the first real report is available.",
+      "evidence": "Week 1 progress report."
+    },
+    {
+      "id": "DEC-PILOT-CLAIM",
+      "title": "Agree the pilot claim and permitted sources",
+      "date": "2026-12-02",
+      "due": "2026-12-03",
+      "status": "Waiting for David",
+      "owner": "David and Billal",
+      "question": "RQ01",
+      "notes": "Confirm the first claim, market, and one searchable lab PDF that can be used. Record which files are permitted and how many are available.",
+      "outcome": "",
+      "evidence": ""
+    },
+    {
+      "id": "DEC-REVIEWER",
+      "title": "Confirm who can review the labels",
+      "date": "2026-12-02",
+      "due": "2026-12-03",
+      "status": "Waiting for David",
+      "owner": "David and Billal",
+      "question": "RQ10",
+      "notes": "Agree who can check the first difficult examples and independently check the final test labels.",
+      "outcome": "",
+      "evidence": ""
+    },
+    {
+      "id": "DEC-TOOLS",
+      "title": "Confirm the model and storage tools",
+      "date": "2026-12-02",
+      "due": "2026-12-03",
+      "status": "Open",
+      "owner": "David and Billal",
+      "question": "RQ06",
+      "notes": "Agree the approved place to run models and store sources. Record the results of the short Omnigraph trial and whether it saved work.",
+      "outcome": "",
+      "evidence": ""
+    },
+    {
+      "id": "DEC-JSON",
+      "title": "Review the draft JSON with Nomaan",
+      "date": "2026-12-02",
+      "due": "2026-12-13",
+      "status": "Proposed",
+      "owner": "Billal and Nomaan",
+      "question": "RQ12",
+      "notes": "Compare one reviewed record, one held for review and one dated change. Check IDs, scope, source locations, time fields and review status.",
+      "outcome": "",
+      "evidence": ""
+    }
+  ]
+}
+  </script>
+  <script id="app">
+    'use strict';
+
+    const $ = (selector, context = document) => context.querySelector(selector);
+    const E = (value) => String(value ?? '').replace(/[&<>"']/g, char =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    const START = '2026-11-24';
+    const END = '2027-03-24';
+    const LAST_PERIOD = 8;
+    const WORKSPACE_KEY = 'ramify-research-hub-v2';
+    const REPORTS_FOLDER = 'https://drive.google.com/drive/folders/1stcHC-XuivcsyEkWg4nEZny806uobTlD';
+    const SEED = JSON.parse($('#seed').textContent);
+    const published = document.documentElement.dataset.mode === 'published' || location.protocol === 'https:';
+    const liveSessionEditor = published && document.documentElement.dataset.sessionEditor === 'true';
+    let sessionRevision = Number(document.documentElement.dataset.sessionRevision || 0);
+    const siteTemplate = published ? null : document.documentElement.cloneNode(true);
+    const STATUS = ['To do', 'In progress', 'Waiting', 'Done'];
+    const EXPERIMENT_STATUS = ['Planned', 'Running', 'Passed', 'Failed', 'Inconclusive', 'Blocked'];
+    const REPORT_STATUS = ['Draft', 'Ready', 'Submitted'];
+    const REPORT_LABELS = { Draft: 'Not emailed', Ready: 'Ready to email', Submitted: 'Emailed' };
+    const TIME_ENTRY = [['Timed', 'Start and end times'], ['Manual', 'Known duration only'],
+      ['Estimate', 'Estimated duration'], ['Pending', 'Time to confirm']];
+    const WORK_CATEGORIES = ['Planning', 'Source review and labelling', 'Development', 'Testing and evaluation', 'Meetings and reporting', 'Documentation', 'Other'];
+    const NOTE_STATUS = ['Proposed', 'Open', 'Waiting for David', 'Agreed', 'Closed'];
+    const CASE_DATASETS = ['Synthetic', 'Approved real'];
+    const QUESTION_OPTIONS = [["RQ01","RQ01 · Source files and scope"],["RQ02","RQ02 · Reading text and tables"],["RQ03","RQ03 · Products, batches and samples"],["RQ04","RQ04 · Measurements"],["RQ05","RQ05 · Sources and human review"],["RQ06","RQ06 · Storage trial"],["RQ07","RQ07 · Three extraction methods"],["RQ08","RQ08 · Unclear or missing evidence"],["RQ09","RQ09 · What issuers say and what changes"],["RQ10","RQ10 · Test on new files"],["RQ11","RQ11 · Time and cost"],["RQ12","RQ12 · Repeat the work and hand it over"]];
+    const COLLECTION = {
+      tasks: { label: 'task', prefix: 'RAM', fields: ['title', 'status', 'priority', 'due', 'completed', 'notes', 'evidence'] },
+      milestones: { label: 'milestone', prefix: 'M', fields: ['title', 'start', 'due', 'status', 'notes'] },
+      experiments: { label: 'test case', prefix: 'EXP', fields: ['title', 'question', 'dataset', 'method', 'date', 'status', 'expected', 'actual', 'evidence', 'notes'] },
+      hours: { label: 'session', prefix: 'H', fields: ['title', 'date', 'startTime', 'endTime', 'breakMinutes', 'hours', 'timeEntry', 'category', 'output', 'wentWell', 'difficulty', 'evidence'] },
+      reports: { label: 'report', prefix: 'REP', fields: ['title', 'due', 'status', 'sentOn', 'sentTime', 'driveLink', 'body'] },
+      decisions: { label: 'decision', prefix: 'DEC', fields: ['title', 'question', 'date', 'due', 'status', 'owner', 'notes', 'outcome', 'evidence'] },
+    };
+    const GLYPHS = {
+      graph: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="17" r="2"/><path d="m11 7-5 8m7-8 5 8M7 17h10"/>',
+      overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+      tasks: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/>',
+      roadmap: '<path d="M5 4v16M5 7h10M5 13h13M5 19h8"/><circle cx="17" cy="7" r="1.5"/><circle cx="20" cy="13" r="1.5"/>',
+      experiments: '<path d="M9 3h6m-5 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3m-7 13h10"/>',
+      hours: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      reports: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/>',
+      backup: '<path d="M4 11a8 8 0 1 1 2 6M4 5v6h6m2-4v5l3 2"/>',
+      arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      check: '<path d="m5 12 4 4L19 6"/>',
+      wait: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6m4-6v6"/>',
+      close: '<path d="m6 6 12 12M18 6 6 18"/>',
+      edit: '<path d="M12 20h8M5 16l1 3 3-1L20 7l-3-3z"/>',
+      view: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',
+      link: '<path d="M13 5h6v6m0-6-8 8m6 0v6H5V7h6"/>',
+      download: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>',
+    };
+    const GROUPS = [
+      ['overview', 'Overview', 'overview', 'Home'],
+      ['tasks', 'Task board', 'tasks', 'Tasks'],
+      ['roadmap', 'Development', 'roadmap', 'Plan'],
+      ['experiments', 'Research', 'experiments', 'Research'],
+      ['hours', 'Timesheet', 'hours', 'Time'],
+      ['reports', 'Weekly updates', 'reports', 'Updates'],
+    ];
+    const ROUTES = {
+      overview: ['Overview', 'overview'],
+      tasks: ['Task board', 'tasks'],
+      roadmap: ['Development', 'roadmap'],
+      experiments: ['Research', 'experiments'],
+      decisions: ['Research', 'experiments'],
+      format: ['Research', 'experiments'],
+      reports: ['Weekly updates', 'reports'],
+      hours: ['Timesheet', 'hours'],
+      backup: ['Backup and publish', 'backup'],
+    };
+    const ICON = (name) =>
+      `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${GLYPHS[name]}</svg>`;
+    const formatShort = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const formatDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const hobart = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Australia/Hobart' });
+    const dayTime = (date) => new Date(`${date}T00:00:00Z`);
+    const validDate = (date) => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
+      && Number.isFinite(dayTime(date).getTime()) && dayTime(date).toISOString().slice(0, 10) === date;
+    const short = (date) => validDate(date) ? formatShort.format(dayTime(date)) : 'No date set';
+    const full = (date) => validDate(date) ? formatDate.format(dayTime(date)) : 'No date set';
+    const addDays = (date, offset) => {
+      const time = dayTime(date);
+      time.setUTCDate(time.getUTCDate() + offset);
+      return time.toISOString().slice(0, 10);
+    };
+    const today = () => {
+      const parts = Object.fromEntries(hobart.formatToParts().map((part) => [part.type, part.value]));
+      return `${parts.year}-${parts.month}-${parts.day}`;
+    };
+    const roundHours = (value) => Number(value.toFixed(2));
+    const sumHours = (rows) => roundHours(rows.reduce((sum, entry) => sum + (entry.hours ?? 0), 0));
+    const periodFor = (date) => Math.max(0, Math.min(LAST_PERIOD,
+      Math.floor((dayTime(date) - dayTime(START)) / (14 * 86_400_000))));
+    const periodStart = (index) => addDays(START, index * 14);
+    const periodEnd = (index) => index === LAST_PERIOD ? END : addDays(periodStart(index), 13);
+    const targetHours = (index) => index === LAST_PERIOD ? 40 : 48;
+    const inPeriod = (date, index) => date >= periodStart(index) && date <= periodEnd(index);
+    const byDue = (a, b) => (a.due || '9999').localeCompare(b.due || '9999');
+    const byDateDescending = (a, b) => b.date.localeCompare(a.date)
+      || (b.startTime || '').localeCompare(a.startTime || '');
+
+    let data;
+    let loadMessage = '';
+    let route = 'overview';
+    let selectedPeriod = periodFor(today());
+    let search = '';
+    let taskPriority = '';
+    let testQuestionFilter = '';
+    let testSourceFilter = '';
+    let reportFilter = 'overview';
+    let lastOpenButton = null;
+    let toastTimer;
+    let heroObserver;
+    let editedRecord = null;
+
+    function decodeBackup(input) {
+      if (!input || ![1, 2, 3, 4, 5, 6].includes(input.version)) throw new Error('Use a RAMIFY v1 to v6 backup.');
+      const workspace = { version: 6 };
+      for (const [key, collection] of Object.entries(COLLECTION)) {
+        if (!Array.isArray(input[key])) throw new Error(`Missing ${key} records.`);
+        const ids = new Set();
+        workspace[key] = input[key].map((record) => {
+          if (!record || typeof record.id !== 'string' || !/^[a-z0-9-]{1,64}$/i.test(record.id)
+            || ids.has(record.id) || typeof record.title !== 'string' || !record.title.trim()) {
+            throw new Error(`Invalid or duplicate record in ${key}.`);
+          }
+          ids.add(record.id);
+          const item = { id: record.id };
+          for (const field of collection.fields) {
+            const value = record[field];
+            if (value !== undefined && !(field === 'hours' && value === null) && typeof value !== 'string' && typeof value !== 'number') {
+              throw new Error(`Invalid field in ${key}.`);
+            }
+            item[field] = field === 'hours' ? (value == null || value === '' ? null : Number(value)) : String(value ?? '');
+          }
+          for (const field of ['date', 'due', 'start', 'completed', 'sentOn']) {
+            if (item[field] && !validDate(item[field])) throw new Error(`Invalid date in ${key}.`);
+          }
+          const options = { tasks: STATUS, milestones: STATUS, experiments: EXPERIMENT_STATUS,
+            reports: REPORT_STATUS, decisions: NOTE_STATUS }[key];
+          if (options && !options.includes(item.status)) throw new Error(`Invalid status in ${key}.`);
+          if (key === 'hours') {
+            item.timeEntry ||= item.hours === null ? 'Pending' : item.startTime && item.endTime ? 'Timed' : 'Manual';
+            const usableDuration = Number.isFinite(item.hours) && item.hours > 0 && item.hours <= 24;
+            if (!validDate(item.date) || item.date < START || item.date > END
+                || !TIME_ENTRY.some(([mode]) => mode === item.timeEntry)
+                || (item.timeEntry === 'Pending' ? item.hours !== null : !usableDuration)) {
+              throw new Error('Invalid session date or hours.');
+            }
+          }
+          return item;
+        });
+      }
+      if (input.version < 3) addProjectUpdates(workspace);
+      if (input.version < 4) {
+        for (const entry of workspace.hours) {
+          const source = SEED.hours.find((item) => item.id === entry.id && item.date === entry.date);
+          if (!source) continue;
+          entry.output ||= source.output || '';
+          entry.evidence ||= source.evidence || '';
+          if (entry.timeEntry !== 'Timed') entry.startTime ||= source.startTime || '';
+        }
+      }
+      if (input.version < 5) {
+        for (const [key, ids] of Object.entries({
+          tasks: ['RAM-JSON-DRAFT'], milestones: ['M-FORMAT', 'M-METHOD-REVIEW'],
+          experiments: ['EXP-SCOPE', 'EXP-CITE', 'EXP-CHANGE'], decisions: ['DEC-PILOT-CLAIM', 'DEC-REVIEWER', 'DEC-TOOLS', 'DEC-JSON'],
+        })) {
+          for (const row of SEED[key].filter((item) => ids.includes(item.id))) {
+            if (!workspace[key].some((item) => item.id === row.id)) workspace[key].push({ ...row });
+          }
+        }
+        for (const row of workspace.experiments) {
+          const initial = SEED.experiments.find((item) => item.id === row.id && item.title === row.title);
+          row.question ||= initial?.question || '';
+          row.dataset ||= initial?.dataset || '';
+        }
+      }
+      if (input.version < 6) {
+        const hostingSession = SEED.hours.find((item) => item.id === 'H-DEC02-PRIVATE-HOSTING');
+        if (hostingSession && !workspace.hours.some((item) => item.id === hostingSession.id
+            || (item.date === hostingSession.date && item.title === hostingSession.title))) {
+          workspace.hours.push({ ...hostingSession });
+        }
+      }
+      return workspace;
+    }
+
+    function addProjectUpdates(workspace) {
+      const archiveReport = SEED.reports[0];
+      const report = workspace.reports.find((item) => item.due === archiveReport.due &&
+        (item.id === archiveReport.id || /\bweek\s*1\b/i.test(item.title)));
+      if (report) {
+        report.status = 'Submitted';
+        report.sentOn ||= archiveReport.sentOn;
+        report.sentTime ||= archiveReport.sentTime;
+        report.driveLink ||= archiveReport.driveLink;
+      } else {
+        const id = workspace.reports.some((item) => item.id === archiveReport.id) ? 'REP-NOV26' : archiveReport.id;
+        workspace.reports.push({ ...archiveReport, id });
+      }
+
+      const descriptions = [/(?:organi[sz]|sort).*doc|document.*(?:organi[sz]|sort)/i, /\bmeet(?:ing)?\b|\bmet\b/i,
+        /\b(?:review|analy[sz]|read|study)/i, /\b(?:hub|website|dashboard)\b/i, /\b(?:hub|website|dashboard)\b/i];
+      for (const [index, session] of SEED.hours.slice(0, descriptions.length).entries()) {
+        const alreadyLogged = workspace.hours.some((item) => item.id === session.id
+          || (item.date === session.date && descriptions[index].test(item.title)));
+        if (!alreadyLogged) workspace.hours.push({ ...session });
+      }
+      return workspace;
+    }
+
+    function load() {
+      if (published) return decodeBackup(SEED);
+      let raw;
+      try {
+        raw = localStorage.getItem(WORKSPACE_KEY) ?? localStorage.getItem('ramify-research-hub-v1');
+      } catch {
+        loadMessage = 'Browser storage is unavailable. Export a backup to keep any changes.';
+      }
+      if (raw) {
+        try { return decodeBackup(JSON.parse(raw)); }
+        catch {
+          loadMessage = 'The saved workspace could not be read. Import a backup to restore your records.';
+        }
+      }
+      return decodeBackup(SEED);
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(WORKSPACE_KEY, JSON.stringify(data));
+        loadMessage = '';
+      } catch {
+        loadMessage = 'Browser storage is unavailable. Export a backup to keep these changes.';
+      }
+      render();
+    }
+
+    function notify(message) {
+      const toast = $('#toast');
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 4100);
+    }
+
+    function badge(status) {
+      const color = ['Done', 'Submitted', 'Passed', 'Closed', 'Agreed'].includes(status) ? 'done'
+        : ['Waiting', 'Waiting for David', 'Failed', 'Blocked', 'Inconclusive'].includes(status) ? 'waiting'
+        : ['In progress', 'Running', 'Ready', 'Open'].includes(status) ? 'active' : '';
+      return `<span class="badge ${color}">${E(status)}</span>`;
+    }
+
+    const button = (label, action, options = {}) =>
+      `<button type="button" class="button ${options.style || ''}" data-action="${action}"${options.record ? ` data-id="${E(options.record)}"` : ''}${options.kind ? ` data-kind="${options.kind}"` : ''}${options.disabled ? ' disabled' : ''}>${options.icon ? ICON(options.icon) : ''}${E(label)}</button>`;
+    const addButton = (label, kind) => published ? '' : button(label, 'edit', { kind, icon: 'plus', style: 'primary' });
+    const editButton = (kind, id) => button(published ? 'View' : 'Edit', 'edit', { kind, record: id, style: 'text' });
+    const pageLink = (label, target, style = 'text') =>
+      `<a class="button ${style}" href="#${target}">${E(label)}${ICON('arrow')}</a>`;
+    const panel = (title, content, action = '') =>
+      `<section class="panel"><div class="panel-head"><h2>${E(title)}</h2>${action}</div>${content}</section>`;
+    const pageHead = (title, copy = '', action = '') =>
+      `<header class="pagehead"><div><h1>${E(title)}</h1>${copy ? `<p>${E(copy)}</p>` : ''}</div>${action}</header>`;
+    const blank = (copy) => `<p class="empty">${E(copy)}</p>`;
+    const tabs = (list) => `<nav class="tabs" aria-label="Section">${list.map(([key, label]) =>
+      `<a href="#${key}"${key === route ? ' aria-current="page"' : ''}>${E(label)}</a>`).join('')}</nav>`;
+    const RESEARCH_TABS = [['experiments', 'Test cases'], ['decisions', 'Decision log'], ['format', 'Record format']];
+    const progress = (ratio, label) => {
+      const value = Math.round(Math.max(0, Math.min(1, ratio)) * 100);
+      return `<div class="progress" role="progressbar" aria-label="${E(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><span style="width:${value}%"></span></div>`;
+    };
+
+    function metric(title, value, detail, icon, color, target, ratio) {
+      const tag = target ? 'a' : 'div';
+      return `<${tag} class="metric"${target ? ` href="#${target}"` : ''}>
+        <div class="metric-head"><span class="metric-icon ${color}">${ICON(icon)}</span>${E(title)}</div>
+        <div class="metric-value">${E(value)}</div><small>${E(detail)}</small>
+        ${ratio === undefined ? '' : progress(ratio, title)}
+      </${tag}>`;
+    }
+
+    function editableTitle(kind, item) {
+      return `<button type="button" class="row-title" data-action="edit" data-kind="${kind}" data-id="${E(item.id)}">${E(item.title)}</button>`;
+    }
+
+    function taskRow(task) {
+      const icon = task.status === 'Waiting' ? 'wait' : task.status === 'Done' ? 'check' : 'tasks';
+      return `<div class="list-row">
+        <span class="row-symbol">${ICON(icon)}</span>
+        <div>${editableTitle('tasks', task)}<div class="muted">${task.due ? `Target ${E(short(task.due))}` : 'No target date'}</div></div>
+        ${badge(task.status)}
+      </div>`;
+    }
+
+    function overview() {
+      const tasksDone = data.tasks.filter((item) => item.status === 'Done').length;
+      const waiting = data.tasks.filter((item) => item.status === 'Waiting').sort(byDue);
+      const priorities = data.tasks.filter((item) => ['To do', 'In progress'].includes(item.status)).sort(byDue);
+      const report = data.reports.filter((item) => item.status !== 'Submitted').sort(byDue)[0];
+      const milestones = data.milestones.filter((item) => item.status !== 'Done').sort(byDue);
+      const period = periodFor(today());
+      const sessions = data.hours.filter((item) => inPeriod(item.date, period));
+      const actual = sumHours(sessions);
+      const experimentCount = data.experiments.filter((item) => item.actual.trim()).length;
+
+      return `${pageHead('Overview', 'Project progress, milestones and research activity.',
+        addButton('New task', 'tasks'))}
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="hero-date">${ICON('calendar')} 24 Nov 2026 – 24 Mar 2027</div>
+            <h2>Evidence-to-Graph</h2>
+            <p>Turn source documents into claims people can inspect, correct and export.</p>
+            ${pageLink('View roadmap', 'roadmap', '')}
+          </div>
+          <canvas id="hero-graph" aria-hidden="true"></canvas>
+        </section>
+        <div class="metric-grid">
+          ${metric('Task checklist', `${tasksDone} / ${data.tasks.length}`, 'Tasks completed', 'check', 'green', 'tasks', data.tasks.length ? tasksDone / data.tasks.length : 0)}
+          ${metric('Hours logged', `${actual} h`, hoursContext(sessions) || `${targetHours(period)} h planned · ${short(periodStart(period))}–${short(periodEnd(period))}`, 'hours', '', 'hours', actual / targetHours(period))}
+          ${metric('Waiting on others', waiting.length, 'Open dependencies', 'wait', 'amber', '', undefined)}
+          ${metric('Experiment results', experimentCount, `Across ${data.experiments.length} recorded tests`, 'experiments', 'coral', 'experiments', undefined)}
+        </div>
+        <div class="overview-grid">
+          <div class="stack">
+            ${panel('Focus now', priorities.length ? `<div class="rows">${priorities.slice(0, 4).map(taskRow).join('')}</div>` : blank('No open tasks to start.'), pageLink('Task board', 'tasks'))}
+            ${panel('Waiting for action', waiting.length ? `<div class="rows">${waiting.map(taskRow).join('')}</div>` : blank('No open dependencies.'))}
+          </div>
+          <div class="stack">
+            ${panel('Next report to send', report ? `<div class="rows"><div class="list-row">
+              <span class="row-symbol">${ICON('reports')}</span>
+              <div>${editableTitle('reports', report)}<div class="muted">${E(full(report.due))} · 11:59 pm Hobart</div></div>
+              ${reportBadge(report)}
+            </div></div>` : blank('All scheduled reports are marked submitted.'), pageLink('Reports', 'reports'))}
+            ${panel('Upcoming milestones', milestones.length ? `<div class="milestone-rows">${milestones.slice(0, 4).map((item) =>
+              `<div class="timeline-row"><span class="timeline-dot"></span><span class="timeline-date">${E(short(item.due))}</span>${editableTitle('milestones', item)}</div>`
+            ).join('')}</div>` : blank('All milestones are done.'), pageLink('Roadmap', 'roadmap'))}
+          </div>
+        </div>`;
+    }
+
+    function drawHero() {
+      const canvas = $('#hero-graph');
+      if (!canvas) return;
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      const paint = () => {
+        const { width, height } = canvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.round(width * ratio));
+        canvas.height = Math.max(1, Math.round(height * ratio));
+        context.scale(ratio, ratio);
+        const scale = Math.min(width / 420, height / 220);
+        context.translate((width - 420 * scale) / 2, (height - 220 * scale) / 2);
+        context.scale(scale, scale);
+
+        const centre = [227, 110];
+        context.strokeStyle = '#bda5cc';
+        context.lineWidth = 0.9;
+        for (const radius of [64, 96, 126, 155]) {
+          context.beginPath();
+          context.ellipse(...centre, radius, radius * 0.72, -0.24, 0, 2 * Math.PI);
+          context.stroke();
+        }
+
+        const points = [[64, 112], [124, 66], [131, 156], [191, 39], centre, [280, 60],
+          [301, 149], [354, 85], [355, 179], [209, 200], [389, 134]];
+        const edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [2, 9], [3, 5], [3, 4],
+          [4, 5], [4, 6], [4, 9], [5, 7], [5, 6], [6, 7], [6, 8], [6, 9], [7, 10], [8, 10]];
+        context.lineWidth = 1.7;
+        context.strokeStyle = '#9973ac';
+        for (const [start, end] of edges) {
+          context.beginPath();
+          context.moveTo(...points[start]);
+          context.lineTo(...points[end]);
+          context.stroke();
+        }
+        for (const [index, point] of points.entries()) {
+          const tone = index === 4 ? '#794c91' : [0, 6, 7].includes(index) ? '#e29090' : '#f9f0fa';
+          context.beginPath();
+          context.arc(...point, index === 4 ? 19 : index % 2 === 0 ? 6.5 : 4.5, 0, 2 * Math.PI);
+          context.fillStyle = tone;
+          context.fill();
+          context.strokeStyle = '#8b619c';
+          context.lineWidth = 1.4;
+          context.stroke();
+        }
+        context.strokeStyle = '#fff0f8';
+        context.lineWidth = 2.1;
+        context.beginPath();
+        context.moveTo(218, 110);
+        context.lineTo(224, 116);
+        context.lineTo(236, 103);
+        context.stroke();
+        if (width > 290) {
+          context.fillStyle = '#674c74';
+          context.font = '600 11px Segoe UI, sans-serif';
+          context.fillText('SOURCE', 40, 136);
+          context.fillText('REVIEW', 204, 144);
+          context.fillText('GRAPH', 343, 106);
+        }
+      };
+      heroObserver = new ResizeObserver(paint);
+      heroObserver.observe(canvas);
+      paint();
+    }
+    function boardLanes() {
+      const term = search.trim().toLowerCase();
+      const tasks = data.tasks.filter((item) => (!taskPriority || item.priority === taskPriority)
+        && `${item.title} ${item.id} ${item.notes}`.toLowerCase().includes(term)).sort(byDue);
+      return STATUS.map((status) => {
+        const lane = tasks.filter((item) => item.status === status);
+        return `<section class="lane" data-lane="${status}">
+          <div class="lane-head"><h3>${status}</h3><b>${lane.length}</b></div>
+          ${lane.map((task) => `<article class="task-card" data-task="${E(task.id)}"${published ? '' : ' draggable="true"'}>
+            <div class="task-meta"><span class="muted">${E(task.id)}</span>${task.priority === 'High' ? badge('High priority') : ''}</div>
+            ${editableTitle('tasks', task)}
+            <span class="muted">${E(short(task.due))}</span>
+            ${published ? '' : `<select data-move="${E(task.id)}" aria-label="Status for ${E(task.title)}">${options(STATUS, task.status)}</select>`}
+          </article>`).join('') || blank('No matching tasks')}
+        </section>`;
+      }).join('');
+    }
+
+    function board() {
+      return `${pageHead('Task board', 'Project tasks grouped by status.', addButton('New task', 'tasks'))}
+        <div class="toolbar">
+          <input type="search" id="task-search" aria-label="Search tasks" placeholder="Search tasks" value="${E(search)}">
+          <select id="task-priority" aria-label="Filter by priority">${options([['', 'All priorities'], 'High', 'Normal'], taskPriority)}</select>
+        </div><div class="board" id="board">${boardLanes()}</div>`;
+    }
+
+    function roadmap() {
+      const rows = [...data.milestones].sort(byDue);
+      return `${pageHead('Development', 'Milestones, target dates and reviewable outcomes.', addButton('New milestone', 'milestones'))}
+        ${panel('Master roadmap', `<div class="panel-body milestone-list">${rows.map((item) =>
+          `<article class="milestone">
+            <div><div class="milestone-date">${E(short(item.due))}</div><div class="muted">${E(item.due.slice(0, 4))}</div></div>
+            <div><h3>${E(item.title)}</h3><p class="read-note">${E(item.notes)}</p><div class="muted">Starts ${E(full(item.start))}</div></div>
+            <div class="row-actions">${badge(item.status)}${editButton('milestones', item.id)}</div>
+          </article>`).join('') || blank('No milestones yet.')}</div>`)}`;
+    }
+
+    function experiments() {
+      const rows = data.experiments.filter((item) => (!testQuestionFilter || item.question === testQuestionFilter)
+        && (!testSourceFilter || item.dataset === testSourceFilter));
+      const filters = `<div class="toolbar">
+        <label class="field"><span>Research question</span><select id="case-question-filter" aria-label="Filter test cases by research question">${options([['', 'All questions'], ...QUESTION_OPTIONS], testQuestionFilter)}</select></label>
+        <label class="field"><span>Source type</span><select id="case-source-filter" aria-label="Filter test cases by source">${options([['', 'All sources'], ...CASE_DATASETS], testSourceFilter)}</select></label>
+      </div>`;
+      return `${pageHead('Research', 'Compare source accuracy, review effort and unclear cases.', addButton('New test case', 'experiments'))}
+        ${tabs(RESEARCH_TABS)}
+        <p class="info" style="margin-bottom:14px">Can AI help people prepare source-linked product records faster while keeping the result accurate and making unclear cases visible? Compare rules, AI and AI with checks using the same labelled sources.</p>
+        ${filters}
+        <div class="card-list">${rows.map((item) => `<article class="experiment">
+          <header><div><h3>${E(item.title)}</h3><p>${E([item.id,item.question,item.dataset,item.method,item.date && full(item.date)].filter(Boolean).join(' · '))}</p></div>
+          <div class="row-actions">${badge(item.status)}${editButton('experiments', item.id)}</div></header>
+          <dl><div><dt>Expected result</dt><dd class="read-note">${E(item.expected || 'Not recorded')}</dd></div>
+          <div><dt>Actual result</dt><dd class="read-note">${E(item.actual || 'Not recorded')}</dd></div></dl>
+          <p class="read-note">Evidence · ${item.evidence && /^https:\/\/\S+$/i.test(item.evidence)
+            ? `<a class="button text" href="${E(item.evidence)}" target="_blank" rel="noopener noreferrer">Open evidence ↗</a>`
+            : E(item.evidence || 'Not recorded')}</p>
+          ${item.notes ? `<p class="read-note">${E(item.notes)}</p>` : ''}
+        </article>`).join('') || blank('No test cases match these filters.')}</div>`;
+    }
+
+    function decisions() {
+      const open = (item) => !['Agreed', 'Closed'].includes(item.status);
+      const rows = [...data.decisions].sort((a, b) => Number(open(b)) - Number(open(a)) || byDue(a, b) || byDateDescending(a, b));
+      return `${pageHead('Research', 'Questions to decide and decisions already recorded.', addButton('New decision', 'decisions'))}
+        ${tabs(RESEARCH_TABS)}<div class="card-list">${rows.map((item) => `<article class="experiment">
+          <header><div><h3>${E(item.title)}</h3><p>${E([item.question, item.owner, item.due ? `Target ${full(item.due)}` : full(item.date)].filter(Boolean).join(' · '))}</p></div>
+          <div class="row-actions">${badge(item.status)}${editButton('decisions', item.id)}</div></header>
+          ${item.notes ? `<p class="read-note decision-note">${E(item.notes)}</p>` : ''}
+          ${item.outcome ? `<p class="read-note"><strong>Decision</strong> · ${E(item.outcome)}</p>` : ''}
+          ${item.evidence ? `<p class="read-note">${E(item.evidence)}</p>` : ''}
+        </article>`).join('') || blank('No decisions logged.')}</div>`;
+    }
+
+    const RECORD_EXAMPLES = {
+      format_version: '0.1-draft',
+      examples: [
+        { id: 'DEMO-CLAIM-01', kind: 'claim', subject: { product_id: 'DEMO-PRODUCT', lot: 'DEMO-LOT-A', sample_id: 'DEMO-SAMPLE-1', scope: 'sample' },
+          claim: { property: 'moisture', comparator: '<', original_value: '20.0', unit: '%', method: null },
+          source: { document_id: 'DEMO-REPORT-01', version: '1', page: 1, table_cell: 'Results row 1', excerpt: 'Demo sample 1: moisture <20.0%' },
+          issued_on: '2026-12-09', review: { status: 'reviewed', reason: 'Illustration of a supported sample-level record' } },
+        { id: 'DEMO-CLAIM-02', kind: 'claim', subject: { product_id: 'DEMO-PRODUCT', lot: null, sample_id: 'DEMO-SAMPLE-2', scope: 'sample' },
+          source: { document_id: 'DEMO-REPORT-01', version: '1', page: 1, table_cell: null, excerpt: null },
+          review: { status: 'needs_review', reason: 'Sample row and batch link could not be confirmed' } },
+        { id: 'DEMO-CHANGE-01', kind: 'withdrawal', affected_record_id: 'DEMO-CLAIM-01',
+          source: { document_id: 'DEMO-NOTICE-01', version: '1', page: 1, excerpt: 'Withdraw the result for demo sample 1' },
+          dates: { effective_on: '2026-12-10', recorded_at: '2026-12-12T01:00:00Z' },
+          review: { status: 'reviewed', reason: 'Illustration of an explicit dated notice' } },
+      ],
+    };
+
+    function recordFormat() {
+      const fieldRows = [
+        ['Identity and scope', 'Product, lot and sample identifiers. State which one the claim describes.'],
+        ['Claim and source', 'Keep the original value, comparator, unit and method. Give the document ID, version, page and supporting words or table cell.'],
+        ['Review', 'Keep the first candidate and the reviewer’s correction or reason. Export reviewed assertions and record exclusions.'],
+        ['Dates and changes', 'Keep source, effective and recorded dates separate. Link a dated change to the earlier record.'],
+      ];
+      return `${pageHead('Research', 'Draft record format for the handoff to Nomaan.', button('Download draft JSON', 'download-record-format', { icon: 'download', style: 'primary' }))}
+        ${tabs(RESEARCH_TABS)}
+        <p class="info" style="margin-bottom:14px">Draft 0.1 · Proposed review target 13 December · The examples use synthetic data.</p>
+        ${panel('Fields to agree', `<div class="panel-body"><dl class="record-details">${fieldRows.map(([label,value]) =>
+          `<dt>${E(label)}</dt><dd>${E(value)}</dd>`).join('')}</dl></div>`)}
+        <div class="stack" style="margin-top:14px">${RECORD_EXAMPLES.examples.map((record,index) =>
+          `<details class="experiment"><summary><strong>${['Reviewed sample claim', 'Record held for review', 'Dated withdrawal'][index]}</strong></summary>
+            <pre class="record-json">${E(JSON.stringify(record,null,2))}</pre></details>`).join('')}</div>`;
+    }
+
+    function driveUrl(value) {
+      if (!value) return '';
+      try {
+        const url = new URL(value);
+        const host = url.hostname.toLowerCase();
+        const isFile = host === 'drive.google.com' && (/^\/file\/d\/[\w-]+(?:\/|$)/.test(url.pathname)
+          || (url.pathname === '/open' && /^[\w-]+$/.test(url.searchParams.get('id') || '')));
+        const isDocument = host === 'docs.google.com' && /^\/(document|spreadsheets|presentation)\/d\/[\w-]+(?:\/|$)/.test(url.pathname);
+        return url.protocol === 'https:' && !url.username && !url.password && !url.port && (isFile || isDocument) ? url.href : '';
+      } catch { return ''; }
+    }
+
+    function reportBadge(item) {
+      const style = item.status === 'Submitted' ? 'done' : item.status === 'Ready' ? 'active' : '';
+      return `<span class="badge ${style}">${REPORT_LABELS[item.status]}</span>`;
+    }
+
+    function reportDelivery(rows, editable = false) {
+      return `<div class="report-list">${rows.map((item) => {
+        const sent = item.status === 'Submitted';
+        const link = editable || sent ? driveUrl(item.driveLink) : '';
+        const sentLabel = item.sentOn
+          ? `${full(item.sentOn)}${item.sentTime ? ` at ${item.sentTime} Hobart` : ''}`
+          : '';
+        return `<article class="panel report">
+          <div><h3>${E(item.title)}</h3>
+            <div class="report-meta">${reportBadge(item)}<span class="muted">Due ${E(short(item.due))}${sent ? ` · ${sentLabel ? `Sent ${E(sentLabel)}` : 'Sent date not recorded'}` : ''}</span></div>
+          </div>
+          <div class="row-actions">
+            ${link ? `<a class="button" href="${E(link)}" target="_blank" rel="noopener noreferrer">${ICON('link')}Google Drive</a>` : '<span class="muted">Link pending</span>'}
+            ${editable && !sent ? button('Mark emailed', 'mark-emailed', { record: item.id, style: 'primary', icon: 'check' }) : ''}
+            ${editable ? editButton('reports', item.id) : ''}
+          </div>
+        </article>`;
+      }).join('') || blank('No reports to show.')}</div>`;
+    }
+
+    function frontReports() {
+      const next = data.reports.filter((row) => row.status !== 'Submitted').sort(byDue)[0];
+      const sent = data.reports.filter((row) => row.status === 'Submitted').sort((a, b) =>
+        (b.sentOn || b.due).localeCompare(a.sentOn || a.due));
+      return [...(next ? [next] : []), ...sent];
+    }
+
+    function reports() {
+      const rows = reportFilter === 'overview' ? frontReports() : data.reports.filter((item) => reportFilter === 'all'
+        || (reportFilter === 'closed' ? item.status === 'Submitted' : item.status !== 'Submitted')).sort(byDue);
+      const folder = `<a class="button" href="${E(REPORTS_FOLDER)}" target="_blank" rel="noopener noreferrer">${ICON('link')}Open report folder</a>`;
+      const actions = published ? '' : `<div class="actions">${folder}${addButton('Add report entry', 'reports')}</div>`;
+      return `${pageHead('Weekly reports', 'Report by email each Thursday by 11:59 pm Hobart time.', actions)}
+        ${published ? '' : '<p class="info">Upload the final report to the Weekly Reports folder in Google Drive and give David view access. After sending the Thursday email, use <strong>Mark emailed</strong> and paste the file link.</p>'}
+        <div class="toolbar" style="margin-top:12px"><select id="report-filter" aria-label="Filter reports by email status">
+          ${options([['overview', 'Next and emailed'], ['open', 'To email'], ['closed', 'Emailed only'], ['all', 'All reports']], reportFilter)}
+        </select></div>
+        ${reportDelivery(rows, !published)}`;
+    }
+
+    const categoryFor = (item) => item.category || 'Uncategorised';
+    const clockRange = (item) => {
+      if (item.startTime && item.endTime) return `${item.startTime}–${item.endTime}`;
+      if (item.startTime) return `Started ${item.startTime} · end not recorded`;
+      return 'Full time range not recorded';
+    };
+    const durationLabel = (item) => item.timeEntry === 'Pending' ? 'Time to confirm'
+      : `${item.timeEntry === 'Estimate' ? 'About ' : ''}${roundHours(item.hours)} h`;
+
+    function hoursContext(rows) {
+      const estimates = sumHours(rows.filter((item) => item.timeEntry === 'Estimate'));
+      const pending = rows.filter((item) => item.timeEntry === 'Pending').length;
+      const details = [];
+      if (estimates) details.push(`${estimates} h estimated`);
+      if (pending) details.push(`${pending} ${pending === 1 ? 'session needs' : 'sessions need'} a time entry`);
+      return details.join(' · ');
+    }
+
+    function feedback(item) {
+      return `${item.wentWell ? `<p class="read-note"><strong>Went well</strong> · ${E(item.wentWell)}</p>` : ''}
+        ${item.difficulty ? `<p class="read-note"><strong>Needs attention</strong> · ${E(item.difficulty)}</p>` : ''}`;
+    }
+
+    function timeSummary(editable = false) {
+      const periods = Array.from({ length: LAST_PERIOD + 1 }, (_, index) => ({
+        index, planned: targetHours(index),
+        actual: sumHours(data.hours.filter((item) => inPeriod(item.date, index))),
+      }));
+      const scale = Math.max(48, ...periods.map(({ actual }) => actual));
+      const currentDate = today();
+      const categories = new Map();
+      for (const session of data.hours) {
+        if (session.timeEntry === 'Pending') continue;
+        const key = categoryFor(session);
+        if (!categories.has(key)) categories.set(key, []);
+        categories.get(key).push(session);
+      }
+      const total = sumHours(data.hours);
+      const breakdown = [...categories].map(([name, entries]) => [name, sumHours(entries)]).sort((a,b) => b[1] - a[1]);
+      return `<div class="time-summary">
+        ${panel('Hours by fortnight', `<div class="panel-body">
+          ${hoursContext(data.hours) ? `<p class="muted" style="margin-bottom:7px">${E(hoursContext(data.hours))}</p>` : ''}
+          <div class="time-scale"><span><i></i>Logged</span><span><i></i>Plan</span></div>
+          ${periods.map(({ index, planned, actual }) => {
+            const label = `${short(periodStart(index))}–${short(periodEnd(index))}`;
+            const selection = editable
+              ? `<button type="button" class="period-pick" data-action="pick-period" data-period="${index}"${index === selectedPeriod ? ' aria-current="true"' : ''}>${E(label)}</button>`
+              : `<span>${E(label)}</span>`;
+            return `<div class="time-line${inPeriod(currentDate, index) ? ' current' : ''}">${selection}
+              <div class="time-track" aria-hidden="true"><i style="width:${planned / scale * 100}%"></i><b class="${actual > planned ? 'over' : ''}" style="width:${actual / scale * 100}%"></b></div>
+              <strong>${actual} h <small>/ ${planned} h</small></strong>
+            </div>`;
+          }).join('')}
+        </div>`)}
+        ${panel('Time by type of work', breakdown.length ? `<div class="panel-body">${breakdown.map(([name, hours]) =>
+          `<div class="category-row"><div class="category-label"><span>${E(name)}</span><strong>${hours} h</strong></div>${progress(hours / total, `${name} share of logged hours`)}</div>`
+        ).join('')}</div>` : blank('No sessions logged yet.'))}
+      </div>`;
+    }
+
+
+    function timesheet() {
+      const rows = data.hours.filter((item) => inPeriod(item.date, selectedPeriod)).sort(byDateDescending);
+      const actual = sumHours(rows);
+      const target = targetHours(selectedPeriod);
+      const finalPeriod = selectedPeriod === LAST_PERIOD;
+      const sessionAction = published && !liveSessionEditor ? { label: 'View', icon: 'view' } : { label: 'Edit', icon: 'edit' };
+      const actions = `<div class="actions">${button('Export Excel', 'export-excel', { icon: 'download', style: 'primary' })}${addButton('Log a session', 'hours')}</div>`;
+      return `${pageHead('Timesheet', 'Work sessions, time by category and progress across the full research period.', actions)}
+        ${timeSummary(true)}
+        <div id="period-sessions" class="toolbar hours-nav" style="margin-top:16px">
+          ${button('Previous', 'prior-period', { disabled: selectedPeriod === 0 })}
+          <strong>${E(full(periodStart(selectedPeriod)))} – ${E(full(periodEnd(selectedPeriod)))}</strong>
+          ${button('Next', 'next-period', { disabled: finalPeriod })}
+          ${button('This fortnight', 'current-period', { style: 'text' })}
+        </div>
+        <div class="metric-grid">
+          ${metric('Hours logged', `${actual} h`, hoursContext(rows) || `${target} h ${finalPeriod ? 'planned for the final period' : 'per full fortnight'}`, 'hours', '', '', actual / target)}
+          ${metric('Remaining', `${roundHours(Math.max(0, target - actual))} h`, 'Against planned hours', 'calendar', 'amber', '', undefined)}
+          ${metric('Project hours', `${sumHours(data.hours)} h`, 'Total hours logged', 'roadmap', 'coral', '', undefined)}
+          ${metric('Sessions', rows.length, 'In this period', 'check', 'green', '', undefined)}
+        </div>
+        ${panel('Session log', rows.length ? `<div class="table-wrap"><table>
+          <thead><tr><th scope="col">Date and time</th><th scope="col">Hours</th><th scope="col">Work done</th><th scope="col">Session notes</th><th scope="col" class="session-action">Action</th></tr></thead>
+          <tbody>${rows.map((item) => `<tr>
+            <td>${E(full(item.date))}<div class="muted">${E(clockRange(item))}${Number(item.breakMinutes) ? ` · ${E(item.breakMinutes)} min break` : ''}</div></td>
+            <td>${E(durationLabel(item))}</td><td><strong class="read-note">${E(item.title)}</strong><div class="muted">${E(categoryFor(item))}</div>${item.output ? `<div class="read-note">${E(item.output)}</div>` : ''}${item.evidence ? `<div class="muted read-note">${E(item.evidence)}</div>` : ''}</td>
+            <td class="session-notes">${feedback(item) || '—'}</td>
+            <td class="session-action">${button(sessionAction.label, 'edit', { kind: 'hours', record: item.id, icon: sessionAction.icon })}</td>
+          </tr>`).join('')}</tbody></table></div>` : blank('No time logged in this period.'))}`;
+    }
+
+    function backup() {
+      return `${pageHead('Backup and publish', 'Save your records or prepare the next site update.')}
+        <div class="overview-grid">
+          ${panel('Workspace backup', `<div class="panel-body stack">
+            <p>Export tasks, milestones, tests, sessions, reports and notes as one JSON file. This file may contain private project data.</p>
+            <div class="actions">${button('Export backup', 'export', { style: 'primary' })}
+            ${button('Import backup', 'import')}</div>
+            <p class="muted">Import accepts v1 to v6 backups. It replaces the records in this browser after confirmation.</p>
+          </div>`)}
+          ${panel('Update the live Hub', `<div class="panel-body stack">
+            <p>Download the Hub with your saved records. Replace <strong>site/index.html</strong> on the <strong>main</strong> branch of your private GitHub repo. Cloudflare will update the live link.</p>
+            <div class="actions">${button('Download index.html', 'publish-site', { style: 'primary', icon: 'download' })}</div>
+          </div>`)}
+        </div>`;
+    }
+
+    function render() {
+      heroObserver?.disconnect();
+      const group = ROUTES[route][1];
+      $('#navigation').innerHTML = GROUPS.map(([key, label, icon, compact]) =>
+        `<a href="#${key}" aria-label="${label}" title="${label}"${key === group ? ' aria-current="page"' : ''}>${ICON(icon)}<span data-short="${compact}">${label}</span></a>`).join('');
+      $('#backup-link').innerHTML = `${ICON('backup')}<span>Backup and publish</span>`;
+      $('#backup-link').hidden = published;
+      $('#backup-link').toggleAttribute('aria-current', group === 'backup');
+      $('#top-title').innerHTML = `${ICON('graph')}<span>Research workspace</span>`;
+      const page = { overview, tasks: board, roadmap, experiments, decisions, format: recordFormat, hours: timesheet, reports, backup }[route];
+      $('#content').innerHTML = `${loadMessage ? `<p class="info" role="status">${E(loadMessage)}</p>` : ''}${page()}`;
+      if (route === 'overview') drawHero();
+    }
+
+    function navigate() {
+      if (location.hash === '#content') { $('#content').focus(); return; }
+      const hash = location.hash.slice(1);
+      route = Object.hasOwn(ROUTES, hash) && !(published && hash === 'backup') ? hash : 'overview';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function options(items, selected) {
+      return items.map((value) => {
+        const [key, label] = Array.isArray(value) ? value : [value, value];
+        return `<option value="${E(key)}"${key === selected ? ' selected' : ''}>${E(label)}</option>`;
+      }).join('');
+    }
+
+    function field(name, label, value = '', config = {}) {
+      const extra = config.required ? ' required' : '';
+      const identity = ` name="${name}" id="field-${name}" aria-labelledby="label-${name}"`;
+      let input;
+      if (config.items) input = `<select${identity}${extra}>${options(config.items, value)}</select>`;
+      else if (config.area) input = `<textarea${identity}${extra} rows="${config.rows || 3}">${E(value)}</textarea>`;
+      else input = `<input${identity} type="${config.type || 'text'}" value="${E(value)}"${extra}${config.range || ''}>`;
+      return `<label class="field" for="field-${name}"><span id="label-${name}">${E(label)}</span>${input}</label>`;
+    }
+
+    const twoFields = (...fields) => `<div class="fields-2">${fields.join('')}</div>`;
+
+    function openDialog(title, body) {
+      const dialog = $('#dialog');
+      lastOpenButton = document.activeElement;
+      dialog.innerHTML = `<div class="dialog-head">
+        <h2 id="dialog-title">${E(title)}</h2>
+        <button type="button" class="button square" data-action="close" aria-label="Close">${ICON('close')}</button>
+      </div>${body}`;
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function closeDialog() { $('#dialog').close(); }
+
+    function error(message) {
+      const target = $('#form-error');
+      if (target) target.textContent = message;
+      else notify(message);
+    }
+
+    function edit(kind, id, markEmailed = false) {
+      if (!Object.hasOwn(COLLECTION, kind)) return;
+      const item = id ? data[kind].find((row) => row.id === id) : null;
+      if (id && !item) return;
+      if (published && !(liveSessionEditor && kind === 'hours' && item)) {
+        if (item) viewRecord(kind, item);
+        return;
+      }
+      editedRecord = { kind, id: id || '' };
+      const f = (name, label, config = {}, fallback = '') => field(name, label, item?.[name] || fallback, config);
+      const date = { type: 'date' };
+      const requiredDate = { ...date, required: true };
+      const area = { area: true };
+      const statusField = (items, fallback) => f('status', 'Status', { items, required: true }, fallback);
+      let body = f('title', kind === 'hours' ? 'Work done' : 'Title', { required: true, area: kind === 'hours' });
+
+      if (kind === 'tasks') {
+        body += twoFields(statusField(STATUS, 'To do'), f('priority', 'Priority', { items: ['Normal', 'High'] }, 'Normal'));
+        body += f('due', 'Target date', date) + f('notes', 'Notes', area) + f('evidence', 'Evidence or commit link');
+      }
+      if (kind === 'milestones') {
+        body += twoFields(f('start', 'Start date', requiredDate), f('due', 'Target date', requiredDate));
+        body += statusField(STATUS, 'To do') + f('notes', 'Deliverables', area);
+      }
+      if (kind === 'experiments') {
+        body += twoFields(f('question', 'Research question', { items: [['', 'Choose a question'], ...QUESTION_OPTIONS] }),
+          f('dataset', 'Source type', { items: [['', 'Choose a source type'], ...CASE_DATASETS] }));
+        body += twoFields(f('method', 'Method'), f('date', 'Test date', date));
+        body += statusField(EXPERIMENT_STATUS, 'Planned') + f('expected', 'Expected outcome', area);
+        body += f('actual', 'Actual outcome', area) + f('evidence', 'Evidence or commit link') + f('notes', 'Limits and notes', area);
+      }
+      if (kind === 'hours') {
+        const sessionDate = today() >= START && today() <= END ? today() : '';
+        const time = { type: 'time' };
+        body += twoFields(f('date', 'Session date', { ...requiredDate, range: ` min="${START}" max="${END}"` }, sessionDate),
+          f('category', 'Type of work', { items: [['', 'Choose a type'], ...WORK_CATEGORIES], required: !item }));
+        body += f('timeEntry', 'Time entry type', { items: TIME_ENTRY }, 'Timed');
+        body += `<div id="duration-clock">${twoFields(f('startTime', 'Start time', time), f('endTime', 'End time', time))}
+          ${twoFields(f('breakMinutes', 'Break in minutes', { type: 'number', range: ' min="0" max="1439" step="1"' }, '0'),
+          '<div class="field"><span>Calculated hours</span><output id="hours-output" aria-live="polite">—</output></div>')}</div>`;
+        body += `<div id="duration-number">${f('hours', 'Hours', { type: 'number', range: ' min="0.01" max="24" step="any"' })}</div>`;
+        body += f('output', 'Output or result', area);
+        body += twoFields(f('wentWell', 'What went well', area), f('difficulty', 'Where you needed help or more time', area));
+        body += f('evidence', 'Evidence or commit link');
+      }
+      if (kind === 'reports') {
+        const choices = Object.entries(REPORT_LABELS);
+        body += twoFields(f('due', 'Report due date', requiredDate), field('status', 'Email status',
+          markEmailed ? 'Submitted' : item?.status || 'Draft', { items: choices, required: true }));
+        body += twoFields(f('sentOn', 'Date emailed', { ...date, range: ` max="${today()}"` }, markEmailed ? today() : ''),
+          f('sentTime', 'Time emailed (Hobart)', { type: 'time' }));
+        body += f('driveLink', 'Google Drive file link', { type: 'url' });
+        body += '<p class="muted">Upload the report to Google Drive and give David view access. You can add the link later.</p>';
+      }
+      if (kind === 'decisions') {
+        body += twoFields(f('date', 'Date', requiredDate, today()), statusField(NOTE_STATUS, 'Open'));
+        body += twoFields(f('due', 'Target date', date), f('owner', 'Who will decide'));
+        body += f('question', 'Research question', { items: [['', 'Choose a question'], ...QUESTION_OPTIONS] });
+        body += f('notes', 'Question or action', area) + f('outcome', 'Decision and reason', area) + f('evidence', 'Source or reference');
+      }
+
+      openDialog(`${item ? 'Edit' : 'New'} ${COLLECTION[kind].label}`, `<form id="record-form">
+        <div class="dialog-body">${body}<p id="form-error" class="error" role="alert"></p></div>
+        <div class="dialog-foot">${item && !published ? button('Delete', 'delete', { style: 'danger text' }) : ''}
+          ${button('Cancel', 'close')}<button type="submit" class="button primary">Save ${COLLECTION[kind].label}</button>
+        </div></form>`);
+      $('#field-title').focus();
+      if (kind === 'hours') updateTimeEntry();
+    }
+
+    function sessionHours(start, end, breakMinutes) {
+      if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) return 0;
+      const minutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+      const difference = minutes(end) - minutes(start) - breakMinutes;
+      return difference / 60;
+    }
+
+    function updateHoursPreview() {
+      const form = $('#record-form');
+      const output = $('#hours-output');
+      if (!form || !output) return;
+      const fields = form.elements;
+      const hours = sessionHours(fields.startTime.value, fields.endTime.value, Number(fields.breakMinutes.value));
+      output.value = hours > 0 ? `${roundHours(hours)} h` : '—';
+    }
+
+    function updateTimeEntry() {
+      const fields = $('#record-form').elements;
+      const mode = fields.timeEntry.value;
+      const clock = mode === 'Timed';
+      const duration = mode === 'Manual' || mode === 'Estimate';
+      $('#duration-clock').hidden = !clock;
+      $('#duration-number').hidden = !duration;
+      for (const name of ['startTime', 'endTime', 'breakMinutes']) fields[name].disabled = !clock;
+      fields.startTime.required = clock;
+      fields.endTime.required = clock;
+      fields.hours.disabled = !duration;
+      fields.hours.required = duration;
+      if (clock) updateHoursPreview();
+    }
+
+    function saveRecord(form) {
+      const { kind, id } = editedRecord;
+      const current = data[kind].find((item) => item.id === id);
+      const values = Object.fromEntries(new FormData(form));
+      for (const key of Object.keys(values)) values[key] = values[key].trim();
+      if (!values.title) return error('Enter a title.');
+      if (kind === 'experiments' && ['Passed', 'Failed', 'Inconclusive'].includes(values.status)
+          && (!values.actual || !values.date)) {
+        return error('Enter the test date and actual result first.');
+      }
+      if (kind === 'milestones' && values.start > values.due) return error('Choose a target date on or after the start date.');
+      if (kind === 'reports') {
+        if (values.driveLink) {
+          const link = driveUrl(values.driveLink);
+          if (!link) return error('Paste an HTTPS link to a Google Drive file.');
+          values.driveLink = link;
+        }
+        if (values.status === 'Submitted') {
+          if (!values.sentOn && current?.status !== 'Submitted') return error('Enter the date you emailed the report.');
+          if (values.sentTime && !values.sentOn) return error('Enter the emailed date as well as the time.');
+        } else {
+          values.sentOn = '';
+          values.sentTime = '';
+        }
+      }
+      if (kind === 'hours') {
+        if (values.timeEntry === 'Timed') {
+          values.hours = sessionHours(values.startTime, values.endTime, Number(values.breakMinutes));
+          if (values.hours <= 0) return error('Enter an end time after the start time and break.');
+        } else {
+          values.startTime = current?.timeEntry !== 'Timed' && !current?.endTime ? current?.startTime || '' : '';
+          values.endTime = '';
+          values.breakMinutes = '';
+          values.hours = values.timeEntry === 'Pending' ? null : Number(values.hours);
+          if (values.hours !== null && (!Number.isFinite(values.hours) || values.hours <= 0 || values.hours > 24)) {
+            return error('Enter a duration greater than zero and no more than 24 hours.');
+          }
+        }
+        selectedPeriod = periodFor(values.date);
+      }
+      if (published) return saveLiveSession(form, current, values);
+      if (kind === 'tasks') values.completed = values.status === 'Done' ? current?.completed || today() : '';
+      if (current) Object.assign(current, values);
+      else {
+        const prefix = COLLECTION[kind].prefix;
+        let number = 1;
+        const used = new Set(data[kind].map((item) => item.id));
+        while (used.has(`${prefix}-${String(number).padStart(3, '0')}`)) number += 1;
+        data[kind].push({ id: `${prefix}-${String(number).padStart(3, '0')}`, ...values });
+      }
+      closeDialog();
+      persist();
+      notify('Saved.');
+    }
+
+    async function saveLiveSession(form, current, values) {
+      const submit = form.querySelector('button[type="submit"]');
+      if (!liveSessionEditor || !current || submit.disabled) return;
+      const feedback = form.querySelector('#form-error');
+      feedback.textContent = '';
+      submit.disabled = true;
+      submit.textContent = 'Saving…';
+      try {
+        const response = await fetch('/api/session', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          redirect: 'error',
+          body: JSON.stringify({ id: current.id, revision: sessionRevision, session: values }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not save the session.');
+        Object.assign(current, result.session);
+        sessionRevision = result.revision;
+        if (form.isConnected && $('#dialog').open) closeDialog();
+        render();
+        notify('Saved to the live Hub.');
+      } catch (failure) {
+        const message = failure instanceof TypeError ? 'Could not reach the Hub. Check your sign-in and try again.' : failure.message;
+        if (form.isConnected && $('#dialog').open) feedback.textContent = message;
+        else notify(message);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Save session';
+      }
+    }
+
+    function move(taskId, status, returnFocus = false) {
+      if (published) return;
+      const task = data.tasks.find((row) => row.id === taskId);
+      if (!task || !STATUS.includes(status) || task.status === status) return;
+      task.status = status;
+      task.completed = status === 'Done' ? today() : '';
+      persist();
+      if (returnFocus) $(`[data-move="${taskId}"]`)?.focus();
+      notify(`Task moved to ${status}.`);
+    }
+    function download(content, filename, mime) {
+      const url = URL.createObjectURL(new Blob([content], { type: mime }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    const dateCell = (value) => validDate(value) ? { value: dayTime(value).getTime() / 86_400_000 + 25569, style: 2 } : value;
+    const timeCell = (value) => {
+      if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) return value;
+      const [hour, minute] = value.split(':').map(Number);
+      return { value: (hour * 60 + minute) / 1440, style: 3 };
+    };
+    const hoursCell = (value) => value == null ? null : { value, style: 4 };
+    const rateCell = (value) => ({ value, style: 5 });
+
+    function sessionEvidenceCell(entry) {
+      const reference = entry.evidence.trim();
+      if (!reference) return { value: 'No evidence linked', style: 12 };
+      if (reference === 'Project Hub website' && location.protocol === 'https:') {
+        const site = new URL(location.href);
+        site.hash = 'overview';
+        site.search = '';
+        return { value: 'Open Project Hub', style: 11, href: site.href };
+      }
+      if (/^https:\/\/\S+$/i.test(reference)) {
+        const firstReport = data.reports.find((report) => report.id === 'REP-001');
+        return { value: reference === firstReport?.driveLink ? 'Open Week 1 PDF' : 'Open evidence', style: 11, href: reference };
+      }
+      return reference;
+    }
+
+    function exportTables() {
+      const sessions = [...data.hours].sort(byDateDescending).reverse();
+      const totals = (items) => {
+        const known = sumHours(items.filter((item) => ['Manual', 'Timed'].includes(item.timeEntry)));
+        const estimated = sumHours(items.filter((item) => item.timeEntry === 'Estimate'));
+        const pending = items.filter((item) => item.timeEntry === 'Pending').length;
+        return { known, estimated, pending, count: items.length, logged: sumHours(items) };
+      };
+      const project = totals(sessions);
+      const periodRows = [];
+      let target = 0;
+      for (let index = 0; index <= LAST_PERIOD; index += 1) {
+        const planned = targetHours(index);
+        const period = totals(sessions.filter((item) => inPeriod(item.date, index)));
+        target += planned;
+        periodRows.push([index + 1, dateCell(periodStart(index)), dateCell(periodEnd(index)), hoursCell(planned),
+          hoursCell(period.known), hoursCell(period.estimated), hoursCell(period.logged),
+          hoursCell(roundHours(Math.max(0, planned - period.logged))), hoursCell(roundHours(Math.max(0, period.logged - planned))),
+          period.pending, period.count, rateCell(period.logged / planned)]);
+      }
+      const progressRows = [['Project', 'RAMIFY Evidence-to-Graph'], ['Export date (Hobart)', dateCell(today())],
+        ['Research start', dateCell(START)], ['Research end', dateCell(END)],
+        ['Planned hours', hoursCell(target)], ['Logged hours (includes estimates)', hoursCell(project.logged)],
+        ['Known hours', hoursCell(project.known)], ['Estimated hours', hoursCell(project.estimated)],
+        ['Hours left against plan', hoursCell(roundHours(Math.max(0, target - project.logged)))],
+        ['Sessions logged', project.count], ['Sessions waiting for a duration', project.pending],
+        ['Tasks completed', data.tasks.filter((item) => item.status === 'Done').length],
+        ['Total tasks', data.tasks.length], ['Milestones completed', data.milestones.filter((item) => item.status === 'Done').length],
+        ['Total milestones', data.milestones.length],
+        ['Experiments with results', data.experiments.filter((item) => item.actual.trim()).length],
+        ['Reports emailed', data.reports.filter((item) => item.status === 'Submitted').length],
+        ['Time entries', 'Estimated hours are included in logged totals. Sessions without a duration are excluded from hours.'],
+      ];
+      const categories = [...new Set(sessions.map(categoryFor))].sort();
+      const work = (name, headers, widths, rows) => ({ name, headers, widths, rows });
+      const evidence = sessions.map(sessionEvidenceCell);
+      const sessionSheet = work('Session log', ['Date (Hobart)', 'Start', 'End', 'Hours', 'Work done', 'Output or result',
+        'Evidence', 'Time entry', 'Type of work', 'Break (min)', 'Fortnight', 'What went well', 'Where help or time was needed', 'Session ID'],
+      [15, 10, 10, 10, 44, 35, 24, 22, 30, 12, 12, 37, 42, 24], sessions.map((s, index) => [
+        dateCell(s.date), timeCell(s.startTime), timeCell(s.endTime), hoursCell(s.hours), s.title, s.output, evidence[index],
+        s.timeEntry === 'Estimate' ? { value: 'Estimated', style: 12 }
+          : s.timeEntry === 'Pending' ? { value: 'Time to confirm', style: 12 }
+            : s.timeEntry === 'Timed' ? 'Start and end logged' : 'Known duration',
+        categoryFor(s), s.breakMinutes === '' ? null : Number(s.breakMinutes), periodFor(s.date) + 1, s.wentWell, s.difficulty, s.id,
+      ]));
+      sessionSheet.banner = {
+        title: 'RAMIFY  |  Session log',
+        subtitle: `${full(START)} – ${full(END)}  ·  Hobart time  ·  Exported ${full(today())}`,
+        metrics: [['Hours logged', project.logged, 9], ['Known hours', project.known, 9], ['Estimated hours', project.estimated, 9],
+          ['Times to confirm', project.pending, 10], ['Evidence links', evidence.filter((cell) => cell.href).length, 10]],
+        note: 'Select a link in Evidence to see the source. Blank start or end times were not recorded.',
+      };
+      return [
+        sessionSheet,
+        work('Summary', ['Measure', 'Value'], [38, 88], progressRows),
+        work('Fortnight totals', ['Fortnight', 'Start', 'End', 'Planned (h)', 'Known (h)', 'Estimated (h)', 'Logged (h)',
+          'Remaining (h)', 'Over plan (h)', 'Time to confirm', 'Sessions', 'Plan used'], [12, 13, 13, 14, 12, 15, 13, 15, 15, 17, 11, 12], periodRows),
+        work('Time by category', ['Type of work', 'Known (h)', 'Estimated (h)', 'Logged (h)', 'Time to confirm', 'Sessions'],
+          [34, 14, 15, 14, 18, 12], categories.map((type) => {
+            const count = totals(sessions.filter((item) => categoryFor(item) === type));
+            return [type, hoursCell(count.known), hoursCell(count.estimated), hoursCell(count.logged), count.pending, count.count];
+          })),
+        work('Task board', ['ID', 'Task', 'Status', 'Priority', 'Target date', 'Completed', 'Notes', 'Evidence'],
+          [16, 48, 18, 14, 15, 15, 58, 52], [...data.tasks].sort(byDue).map((t) =>
+            [t.id, t.title, t.status, t.priority, dateCell(t.due), dateCell(t.completed), t.notes, t.evidence])),
+        work('Roadmap', ['ID', 'Milestone', 'Status', 'Start date', 'Target date', 'Deliverables'],
+          [15, 52, 18, 15, 15, 66], [...data.milestones].sort(byDue).map((m) =>
+            [m.id, m.title, m.status, dateCell(m.start), dateCell(m.due), m.notes])),
+        work('Experiments', ['ID', 'Test case', 'Research question', 'Source type', 'Status', 'Method', 'Test date', 'Expected outcome', 'Actual outcome', 'Evidence', 'Notes'],
+          [17, 42, 19, 17, 19, 26, 15, 53, 50, 44, 52], data.experiments.map((x) =>
+            [x.id, x.title, x.question, x.dataset, x.status, x.method, dateCell(x.date), x.expected, x.actual, x.evidence, x.notes])),
+        work('Weekly reports', ['ID', 'Report', 'Due date', 'Email status', 'Date emailed', 'Time emailed (Hobart)', 'Google Drive file'],
+          [16, 37, 15, 20, 15, 24, 70], [...data.reports].sort(byDue).map((r) =>
+            [r.id, r.title, dateCell(r.due), REPORT_LABELS[r.status],
+              dateCell(r.sentOn), timeCell(r.sentTime), driveUrl(r.driveLink)])),
+        work('Decision log', ['ID', 'Decision or meeting', 'Research question', 'Date', 'Target date', 'Status', 'Who will decide', 'Question or action', 'Decision and reason', 'Source or reference'],
+          [21, 45, 19, 15, 15, 20, 24, 58, 52, 46], [...data.decisions].sort(byDue).map((n) =>
+            [n.id, n.title, n.question, dateCell(n.date), dateCell(n.due), n.status, n.owner, n.notes, n.outcome, n.evidence])),
+      ];
+    }
+
+    const sheetNs = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    const relNs = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    const packageRels = 'http://schemas.openxmlformats.org/package/2006/relationships';
+    const contentNs = 'http://schemas.openxmlformats.org/package/2006/content-types';
+    const contentBase = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    const xml = (body) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>${body}`;
+    const xmlText = (value) => E(String(value).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, ''))
+      .replace(/&#39;/g, '&apos;');
+
+    function worksheetXml(sheet) {
+      const headerRow = sheet.banner ? 8 : 1;
+      const lastColumn = String.fromCharCode(64 + sheet.headers.length);
+      const lastCell = `${lastColumn}${headerRow + sheet.rows.length}`;
+      const links = [];
+      const merges = [];
+      const cellXml = (address, value, style) => typeof value === 'number'
+        ? `<c r="${address}" s="${style}"><v>${value}</v></c>`
+        : `<c r="${address}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlText(value)}</t></is></c>`;
+      const rowXml = (row, cells, height = 0) =>
+        `<row r="${row}"${height ? ` ht="${height}" customHeight="1"` : ''}>${cells}</row>`;
+      const cells = [sheet.headers, ...sheet.rows].map((row, index) => {
+        const rowNumber = index + headerRow;
+        const displayedLines = Math.max(1, ...row.map((cell, col) => {
+          const value = cell?.value ?? cell;
+          return typeof value === 'string' ? value.split(/\r?\n/).reduce((sum, line) =>
+            sum + Math.max(1, Math.ceil(line.length / sheet.widths[col])), 0) : 1;
+        }));
+        const height = index === 0 ? 30 : displayedLines > 1 ? Math.min(280, displayedLines * 17) : 0;
+        const contents = row.map((cell, col) => {
+          if (cell == null || cell === '') return '';
+          const value = cell?.value ?? cell;
+          const address = `${String.fromCharCode(65 + col)}${rowNumber}`;
+          if (cell.href) links.push({ address, target: cell.href });
+          let style = index === 0 ? 1 : cell.style ?? 0;
+          if (sheet.banner && index > 0 && index % 2 === 0) style = { 0: 13, 2: 14, 3: 15, 4: 16 }[style] ?? style;
+          return cellXml(address, value, style);
+        }).join('');
+        return rowXml(rowNumber, contents, height);
+      }).join('');
+      const columns = sheet.widths.map((width, index) =>
+        `<col min="${index + 1}" max="${index + 1}" width="${width}" customWidth="1"/>`).join('');
+
+      let banner = '';
+      if (sheet.banner) {
+        const mergeCell = (first, last, row, value, style) => {
+          if (first !== last) merges.push(`${first}${row}:${last}${row}`);
+          return cellXml(`${first}${row}`, value, style);
+        };
+        const spans = [['A', 'B'], ['C', 'D'], ['E', 'E'], ['F', 'F'], ['G', 'G']];
+        banner = rowXml(1, mergeCell('A', 'G', 1, sheet.banner.title, 6), 39)
+          + rowXml(2, mergeCell('A', 'G', 2, sheet.banner.subtitle, 7), 23)
+          + rowXml(4, sheet.banner.metrics.map(([label], i) => mergeCell(...spans[i], 4, label, 8)).join(''), 21)
+          + rowXml(5, sheet.banner.metrics.map(([, value, style], i) => mergeCell(...spans[i], 5, value, style)).join(''), 32)
+          + rowXml(7, mergeCell('A', 'G', 7, sheet.banner.note, 7), 23);
+      }
+
+      const firstData = `A${headerRow + 1}`;
+      const relationships = links.length ? xml(`<Relationships xmlns="${packageRels}">${
+        links.map(({ target }, i) => `<Relationship Id="rId${i + 1}" Type="${relNs}/hyperlink" Target="${xmlText(target)}" TargetMode="External"/>`).join('')
+      }</Relationships>`) : '';
+      const markup = xml(`<worksheet xmlns="${sheetNs}" xmlns:r="${relNs}">
+        ${sheet.banner ? '<sheetPr><tabColor rgb="FF633C83"/></sheetPr>' : ''}
+        <dimension ref="A1:${lastCell}"/>
+        <sheetViews><sheetView workbookViewId="0"${sheet.banner ? ' showGridLines="0"' : ''}>
+          <pane ySplit="${headerRow}" topLeftCell="${firstData}" activePane="bottomLeft" state="frozen"/>
+          <selection pane="bottomLeft" activeCell="${firstData}" sqref="${firstData}"/>
+        </sheetView></sheetViews>
+        <sheetFormatPr defaultRowHeight="17"/><cols>${columns}</cols><sheetData>${banner}${cells}</sheetData>
+        ${sheet.name === 'Summary' ? '' : `<autoFilter ref="A${headerRow}:${lastCell}"/>`}
+        ${merges.length ? `<mergeCells count="${merges.length}">${merges.map((ref) => `<mergeCell ref="${ref}"/>`).join('')}</mergeCells>` : ''}
+        ${links.length ? `<hyperlinks>${links.map(({ address }, i) => `<hyperlink ref="${address}" r:id="rId${i + 1}"/>`).join('')}</hyperlinks>` : ''}
+        </worksheet>`);
+      return { markup, relationships };
+    }
+
+    function workbookParts(sheets) {
+      const xformat = (fontId, fillId, numFmtId = 0, alignment = 'vertical="center" wrapText="1"') =>
+        `<xf numFmtId="${numFmtId}" fontId="${fontId}" fillId="${fillId}" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyAlignment="1"><alignment ${alignment}/></xf>`;
+      const sizes = [
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>',
+        '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>',
+        ...[164, 165, 2, 10].map((numFmtId) => xformat(0, 0, numFmtId, 'vertical="top"')),
+        xformat(2, 2, 0, 'vertical="center" indent="1"'),
+        xformat(3, 3, 0, 'vertical="center" indent="1" wrapText="1"'),
+        xformat(3, 5, 0, 'vertical="center" indent="1"'),
+        xformat(6, 5, 2, 'horizontal="left" vertical="center" indent="1"'),
+        xformat(6, 5, 0, 'horizontal="left" vertical="center" indent="1"'),
+        xformat(4, 3, 0, 'vertical="top" wrapText="1"'),
+        xformat(5, 4, 0, 'vertical="top" wrapText="1"'),
+        ...[0, 164, 165, 2].map((numFmtId) => xformat(0, 5, numFmtId, 'vertical="top" wrapText="1"')),
+      ];
+      const parts = {
+        '[Content_Types].xml': xml(`<Types xmlns="${contentNs}">
+          <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+          <Default Extension="xml" ContentType="application/xml"/>
+          <Override PartName="/xl/workbook.xml" ContentType="${contentBase}sheet.main+xml"/>
+          <Override PartName="/xl/styles.xml" ContentType="${contentBase}styles+xml"/>
+          ${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${contentBase}worksheet+xml"/>`).join('')}
+        </Types>`),
+        '_rels/.rels': xml(`<Relationships xmlns="${packageRels}"><Relationship Id="rId1" Type="${relNs}/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
+        'xl/workbook.xml': xml(`<workbook xmlns="${sheetNs}" xmlns:r="${relNs}"><bookViews><workbookView activeTab="0"/></bookViews><sheets>
+          ${sheets.map((sheet, i) => `<sheet name="${xmlText(sheet.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`),
+        'xl/_rels/workbook.xml.rels': xml(`<Relationships xmlns="${packageRels}">
+          ${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${relNs}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}
+          <Relationship Id="rId${sheets.length + 1}" Type="${relNs}/styles" Target="styles.xml"/></Relationships>`),
+        'xl/styles.xml': xml(`<styleSheet xmlns="${sheetNs}">
+          <numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/><numFmt numFmtId="165" formatCode="hh:mm"/></numFmts>
+          <fonts count="7"><font><sz val="11"/><name val="Aptos"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Aptos"/></font>
+            <font><b/><sz val="23"/><color rgb="FFFFFFFF"/><name val="Aptos"/></font><font><b/><sz val="10"/><color rgb="FF584169"/><name val="Aptos"/></font>
+            <font><u/><sz val="11"/><color rgb="FF633C83"/><name val="Aptos"/></font><font><b/><sz val="10"/><color rgb="FF74461B"/><name val="Aptos"/></font>
+            <font><b/><sz val="20"/><color rgb="FF312341"/><name val="Aptos"/></font></fonts>
+          <fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
+            ${['FF312341', 'FFF0E7F7', 'FFFFEFD9', 'FFF9F7FB'].map((color) => `<fill><patternFill patternType="solid"><fgColor rgb="${color}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills>
+          <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+          <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+          <cellXfs count="${sizes.length}">${sizes.join('')}</cellXfs>
+          <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+        </styleSheet>`),
+      };
+      sheets.forEach((sheet, i) => {
+        const { markup, relationships } = worksheetXml(sheet);
+        parts[`xl/worksheets/sheet${i + 1}.xml`] = markup;
+        if (relationships) parts[`xl/worksheets/_rels/sheet${i + 1}.xml.rels`] = relationships;
+      });
+      return parts;
+    }
+
+    function zipWorkbook(parts) {
+      // Excel files are ZIP packages. Store the small XML parts without compression.
+      const encoder = new TextEncoder();
+      const header = (size, fields) => {
+        const bytes = new Uint8Array(size);
+        const view = new DataView(bytes.buffer);
+        for (const [offset, value, wide] of fields) {
+          if (wide) view.setUint32(offset, value, true);
+          else view.setUint16(offset, value, true);
+        }
+        return bytes;
+      };
+      const local = [];
+      const central = [];
+      let offset = 0;
+      const sources = Object.entries(parts);
+      for (const [path, content] of sources) {
+        const name = encoder.encode(path);
+        const bytes = encoder.encode(content);
+        let crc = 0xffffffff;
+        for (const byte of bytes) {
+          crc ^= byte;
+          for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+        crc = (crc ^ 0xffffffff) >>> 0;
+        local.push(header(30, [[0, 0x04034b50, true], [4, 20], [12, 33],
+          [14, crc, true], [18, bytes.length, true], [22, bytes.length, true], [26, name.length]]), name, bytes);
+        central.push(header(46, [[0, 0x02014b50, true], [4, 20], [6, 20], [14, 33],
+          [16, crc, true], [20, bytes.length, true], [24, bytes.length, true], [28, name.length], [42, offset, true]]), name);
+        offset += 30 + name.length + bytes.length;
+      }
+      const centralSize = central.reduce((sum, part) => sum + part.length, 0);
+      const finish = header(22, [[0, 0x06054b50, true], [8, sources.length], [10, sources.length],
+        [12, centralSize, true], [16, offset, true]]);
+      const result = new Uint8Array(offset + centralSize + finish.length);
+      let position = 0;
+      for (const part of [...local, ...central, finish]) {
+        result.set(part, position);
+        position += part.length;
+      }
+      return result;
+    }
+
+    function exportExcel() {
+      const content = zipWorkbook(workbookParts(exportTables()));
+      download(content, `RAMIFY-Timesheet-${today()}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      notify('Full timesheet exported.');
+    }
+
+    function downloadSite() {
+      if (published) return;
+      const copy = siteTemplate.cloneNode(true);
+      copy.dataset.mode = 'published';
+      const records = { ...data, reports: data.reports.map(({ body, ...report }) => report) };
+      $('#seed', copy).textContent = JSON.stringify(records, null, 2).replace(/</g, '\\u003c');
+      download(`<!doctype html>\n${copy.outerHTML}\n`, 'index.html', 'text/html');
+      notify('Full site downloaded.');
+    }
+
+    function viewRecord(kind, item) {
+      const day = (value) => value ? full(value) : '';
+      const details = {
+        tasks: [['Status', item.status], ['Priority', item.priority], ['Target date', day(item.due)],
+          ['Completed', day(item.completed)], ['Notes', item.notes], ['Evidence', item.evidence]],
+        milestones: [['Status', item.status], ['Start date', day(item.start)], ['Target date', day(item.due)], ['Deliverables', item.notes]],
+        experiments: [['Test case', item.id], ['Research question', item.question], ['Source type', item.dataset], ['Status', item.status], ['Method', item.method], ['Test date', day(item.date)], ['Expected outcome', item.expected],
+          ['Actual outcome', item.actual], ['Evidence', item.evidence], ['Limits and notes', item.notes]],
+        hours: [['Session date', day(item.date)], ['Start time', item.startTime], ['End time', item.endTime],
+          ['Break', item.breakMinutes ? `${item.breakMinutes} min` : ''], ['Hours', kind === 'hours' ? durationLabel(item) : ''],
+          ['Type of work', item.category], ['Output or result', item.output], ['What went well', item.wentWell], ['Needs attention', item.difficulty], ['Evidence', item.evidence]],
+        reports: [['Due date', day(item.due)], ['Email status', REPORT_LABELS[item.status]], ['Date emailed', day(item.sentOn)], ['Time emailed', item.sentTime], ['Google Drive', driveUrl(item.driveLink)]],
+        decisions: [['Research question', item.question], ['Date', day(item.date)], ['Target date', day(item.due)], ['Status', item.status], ['Who will decide', item.owner], ['Question or action', item.notes], ['Decision and reason', item.outcome], ['Source or reference', item.evidence]],
+      }[kind];
+      const pairs = details.filter(([, value]) => value).map(([label, value]) => {
+        const link = ['Evidence', 'Google Drive', 'Owner or reference'].includes(label) && /^https:\/\/\S+$/i.test(value);
+        const shown = link ? `<a href="${E(value)}" target="_blank" rel="noopener noreferrer">${E(value)}</a>` : E(value);
+        return `<dt>${E(label)}</dt><dd class="read-note">${shown}</dd>`;
+      });
+      openDialog(item.title, `<div class="dialog-body">${pairs.length
+        ? `<dl class="record-details">${pairs.join('')}</dl>` : '<p>No details recorded.</p>'}</div>`);
+    }
+
+    $('#dialog').addEventListener('close', () => {
+      editedRecord = null;
+      (lastOpenButton?.isConnected ? lastOpenButton : $('#content')).focus();
+    });
+
+    $('#dialog').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (event.target.id === 'record-form' && (!published || (liveSessionEditor && editedRecord?.kind === 'hours' && editedRecord.id))) {
+        saveRecord(event.target);
+      }
+    });
+
+    document.addEventListener('input', (event) => {
+      if (event.target.id === 'task-search') {
+        search = event.target.value;
+        $('#board').innerHTML = boardLanes();
+      }
+      if (['field-startTime', 'field-endTime', 'field-breakMinutes'].includes(event.target.id)) updateHoursPreview();
+    });
+
+    document.addEventListener('change', (event) => {
+      const target = event.target;
+      if (target.id === 'field-timeEntry') updateTimeEntry();
+      if (target.id === 'task-priority') {
+        taskPriority = target.value;
+        $('#board').innerHTML = boardLanes();
+      }
+      if (target.id === 'report-filter') {
+        reportFilter = target.value;
+        render();
+        $('#report-filter').focus();
+      }
+      if (target.id === 'case-question-filter' || target.id === 'case-source-filter') {
+        if (target.id === 'case-question-filter') testQuestionFilter = target.value;
+        else testSourceFilter = target.value;
+        render();
+        document.getElementById(target.id)?.focus();
+      }
+      if (target.dataset.move) move(target.dataset.move, target.value, true);
+    });
+
+    $('#content').addEventListener('dragstart', (event) => {
+      const id = event.target.closest('[data-task]')?.dataset.task;
+      if (!id) return;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', id);
+    });
+    $('#content').addEventListener('dragover', (event) => {
+      const lane = event.target.closest('[data-lane]');
+      if (!lane) return;
+      event.preventDefault();
+      document.querySelectorAll('.drag-target').forEach((item) => item.classList.remove('drag-target'));
+      lane.classList.add('drag-target');
+    });
+    $('#content').addEventListener('dragend', () => {
+      document.querySelectorAll('.drag-target').forEach((item) => item.classList.remove('drag-target'));
+    });
+    $('#content').addEventListener('drop', (event) => {
+      const lane = event.target.closest('[data-lane]');
+      if (!lane) return;
+      event.preventDefault();
+      lane.classList.remove('drag-target');
+      move(event.dataTransfer.getData('text/plain'), lane.dataset.lane);
+    });
+
+    const actions = {
+      edit: (el) => edit(el.dataset.kind, el.dataset.id),
+      'mark-emailed': (el) => edit('reports', el.dataset.id, true),
+      close: closeDialog,
+      'pick-period': (el) => {
+        selectedPeriod = Number(el.dataset.period);
+        render();
+        $('#period-sessions').scrollIntoView({ block: 'start' });
+        $('#period-sessions').querySelector('button:not([disabled])')?.focus({ preventScroll: true });
+      },
+      'prior-period': () => { selectedPeriod = Math.max(0, selectedPeriod - 1); render(); },
+      'next-period': () => { selectedPeriod = Math.min(LAST_PERIOD, selectedPeriod + 1); render(); },
+      'current-period': () => { selectedPeriod = periodFor(today()); render(); },
+      delete: () => {
+        if (published || !editedRecord?.id || !confirm('Delete this record from this browser?')) return;
+        const { kind, id } = editedRecord;
+        data[kind] = data[kind].filter((item) => item.id !== id);
+        closeDialog();
+        persist();
+        notify('Record deleted.');
+      },
+      export: () => download(JSON.stringify(data, null, 2), `RAMIFY-backup-${today()}.json`, 'application/json'),
+      import: () => { if (!published) $('#backup-import').click(); },
+      'publish-site': downloadSite,
+      'export-excel': exportExcel,
+      'download-record-format': () => download(JSON.stringify(RECORD_EXAMPLES, null, 2), 'RAMIFY-record-format-draft-0.1.json', 'application/json'),
+    };
+
+    document.addEventListener('click', (event) => {
+      const control = event.target.closest('button[data-action]');
+      if (control && Object.hasOwn(actions, control.dataset.action)) actions[control.dataset.action](control);
+    });
+
+    $('#backup-import').addEventListener('change', async (event) => {
+      if (published) return;
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        const next = decodeBackup(JSON.parse(await file.text()));
+        if (!confirm('Replace the records in this browser with this backup?')) return;
+        data = next;
+        persist();
+        notify('Backup imported.');
+      } catch (err) {
+        notify(`Could not import backup. ${err.message}`);
+      }
+    });
+
+    for (let date = '2026-12-10', week = 3; document.documentElement.dataset.mode !== 'published' && date <= END; date = addDays(date, 7), week += 1) {
+      SEED.reports.push({ id: `REP-${String(week).padStart(3, '0')}`,
+        title: `Week ${week} progress report`, due: date, status: 'Draft', sentOn: '', sentTime: '', driveLink: '' });
+    }
+    data = load();
+    $('#brand-mark').innerHTML = ICON('graph');
+    window.addEventListener('hashchange', navigate);
+    navigate();
+  </script>
 </body>
 </html>
