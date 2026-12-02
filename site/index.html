@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-mode="published"><head>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
@@ -235,9 +236,10 @@
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
   <div id="toast" class="toast" role="status"></div>
-  <input type="file" id="backup-import" accept="application/json,.json" hidden="">
-  <script id="seed" type="application/json">{
-  "version": 5,
+  <input type="file" id="backup-import" accept="application/json,.json" hidden>
+  <script id="seed" type="application/json">
+{
+  "version": 6,
   "tasks": [
     {
       "id": "RAM-001",
@@ -302,7 +304,7 @@
     {
       "id": "RAM-007",
       "title": "Send the Week 2 report",
-      "status": "In progress",
+      "status": "To do",
       "priority": "High",
       "due": "2026-12-03",
       "completed": "",
@@ -444,41 +446,41 @@
     {
       "id": "EXP-001",
       "title": "Match a recall to the affected batch",
-      "question": "RQ03",
-      "dataset": "Synthetic",
       "method": "Synthetic graph check",
-      "date": "",
       "status": "Planned",
+      "date": "",
       "expected": "A recall attaches to the record with the matching product and lot.",
       "actual": "",
       "evidence": "",
-      "notes": "Keep these results separate from real-document tests."
+      "notes": "Keep these results separate from real-document tests.",
+      "question": "RQ03",
+      "dataset": "Synthetic"
     },
     {
       "id": "EXP-002",
       "title": "Keep the other batch unaffected",
-      "question": "RQ03",
-      "dataset": "Synthetic",
       "method": "Synthetic graph check",
-      "date": "",
       "status": "Planned",
+      "date": "",
       "expected": "The recall does not attach to a different lot with the same product ID.",
       "actual": "",
       "evidence": "",
-      "notes": "Keep these results separate from real-document tests."
+      "notes": "Keep these results separate from real-document tests.",
+      "question": "RQ03",
+      "dataset": "Synthetic"
     },
     {
       "id": "EXP-003",
       "title": "Flag missing lab evidence and event time",
-      "question": "RQ08",
-      "dataset": "Synthetic",
       "method": "Synthetic graph check",
-      "date": "",
       "status": "Planned",
+      "date": "",
       "expected": "No measurement or effective date is filled in when it is missing in the input.",
       "actual": "",
       "evidence": "",
-      "notes": "Keep these results separate from real-document tests."
+      "notes": "Keep these results separate from real-document tests.",
+      "question": "RQ08",
+      "dataset": "Synthetic"
     },
     {
       "id": "EXP-SCOPE",
@@ -523,92 +525,62 @@
   "hours": [
     {
       "id": "H-NOV25-ORGANISE",
-      "title": "Organised the research documents and started reviewing them",
       "date": "2026-11-25",
-      "startTime": "",
-      "endTime": "",
-      "breakMinutes": "",
-      "hours": 3,
-      "timeEntry": "Estimate",
-      "category": "Source review and labelling",
+      "title": "Organised the research documents and started reviewing them",
       "output": "Sorted the project plan, background papers and diagrams.",
-      "wentWell": "",
-      "difficulty": "",
-      "evidence": "https://drive.google.com/file/d/1RSXi9ESRk-rPCSbbQRpUnckfrkU-Huvq/view?usp=drivesdk"
+      "evidence": "https://drive.google.com/file/d/1RSXi9ESRk-rPCSbbQRpUnckfrkU-Huvq/view?usp=drivesdk",
+      "category": "Source review and labelling",
+      "hours": 3,
+      "timeEntry": "Estimate"
     },
     {
       "id": "H-NOV26-MEETING",
-      "title": "Met David at 5 pm to discuss the research project",
       "date": "2026-11-26",
+      "title": "Met David at 5 pm to discuss the research project",
       "startTime": "17:00",
-      "endTime": "",
-      "breakMinutes": "",
-      "hours": 2,
-      "timeEntry": "Estimate",
-      "category": "Meetings and reporting",
       "output": "Discussed the research plan and access to the remaining documents.",
-      "wentWell": "",
-      "difficulty": "",
-      "evidence": "https://drive.google.com/file/d/1RSXi9ESRk-rPCSbbQRpUnckfrkU-Huvq/view?usp=drivesdk"
+      "evidence": "https://drive.google.com/file/d/1RSXi9ESRk-rPCSbbQRpUnckfrkU-Huvq/view?usp=drivesdk",
+      "category": "Meetings and reporting",
+      "hours": 2,
+      "timeEntry": "Estimate"
     },
     {
       "id": "H-NOV27-REVIEW",
-      "title": "Read and analysed the research documents in detail",
       "date": "2026-11-27",
-      "startTime": "",
-      "endTime": "",
-      "breakMinutes": "",
-      "hours": null,
-      "timeEntry": "Pending",
+      "title": "Read and analysed the research documents in detail",
       "category": "Source review and labelling",
-      "output": "",
-      "wentWell": "",
-      "difficulty": "",
-      "evidence": ""
+      "hours": null,
+      "timeEntry": "Pending"
     },
     {
       "id": "H-DEC01-HUB",
-      "title": "Built the project hub for David",
       "date": "2026-12-01",
-      "startTime": "11:30",
-      "endTime": "16:30",
-      "breakMinutes": "30",
-      "hours": 4.5,
-      "timeEntry": "Timed",
-      "category": "Development",
+      "title": "Built the project hub for David",
       "output": "Initial project dashboard and work views.",
-      "wentWell": "",
-      "difficulty": "",
-      "evidence": "Project Hub website"
+      "evidence": "Project Hub website",
+      "category": "Development",
+      "hours": null,
+      "timeEntry": "Pending"
     },
     {
       "id": "H-DEC02-HUB",
-      "title": "Updated the hub, mentor view and reporting tools",
       "date": "2026-12-02",
-      "startTime": "",
-      "endTime": "",
-      "breakMinutes": "",
-      "hours": null,
-      "timeEntry": "Pending",
-      "category": "Development",
+      "title": "Updated the hub, mentor view and reporting tools",
       "output": "Updated report tracking and timesheet views.",
-      "wentWell": "",
-      "difficulty": "",
-      "evidence": "Project Hub website"
+      "evidence": "Project Hub website",
+      "category": "Development",
+      "hours": null,
+      "timeEntry": "Pending"
     },
     {
       "id": "H-DEC02-PRIVATE-HOSTING",
-      "title": "Set up private hosting for the research Hub",
       "date": "2026-12-02",
-      "startTime": "",
-      "endTime": "",
-      "breakMinutes": "",
+      "title": "Set up private hosting for the research Hub",
+      "category": "Development",
       "hours": null,
       "timeEntry": "Pending",
-      "category": "Development",
       "output": "Worked with Codex to connect the private GitHub repo to Cloudflare and publish the Hub with email-code access for Billal and David.",
       "wentWell": "Verified that the home page and the direct HTML link both require sign-in.",
-      "difficulty": "",
       "evidence": "https://ramify-project-hub.shishir73ahmed.workers.dev/"
     }
   ],
@@ -630,154 +602,15 @@
       "sentOn": "",
       "sentTime": "",
       "driveLink": ""
-    },
-    {
-      "id": "REP-003",
-      "title": "Week 3 progress report",
-      "due": "2026-12-10",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-004",
-      "title": "Week 4 progress report",
-      "due": "2026-12-17",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-005",
-      "title": "Week 5 progress report",
-      "due": "2026-12-24",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-006",
-      "title": "Week 6 progress report",
-      "due": "2026-12-31",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-007",
-      "title": "Week 7 progress report",
-      "due": "2027-01-07",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-008",
-      "title": "Week 8 progress report",
-      "due": "2027-01-14",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-009",
-      "title": "Week 9 progress report",
-      "due": "2027-01-21",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-010",
-      "title": "Week 10 progress report",
-      "due": "2027-01-28",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-011",
-      "title": "Week 11 progress report",
-      "due": "2027-02-04",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-012",
-      "title": "Week 12 progress report",
-      "due": "2027-02-11",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-013",
-      "title": "Week 13 progress report",
-      "due": "2027-02-18",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-014",
-      "title": "Week 14 progress report",
-      "due": "2027-02-25",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-015",
-      "title": "Week 15 progress report",
-      "due": "2027-03-04",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-016",
-      "title": "Week 16 progress report",
-      "due": "2027-03-11",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
-    },
-    {
-      "id": "REP-017",
-      "title": "Week 17 progress report",
-      "due": "2027-03-18",
-      "status": "Draft",
-      "sentOn": "",
-      "sentTime": "",
-      "driveLink": ""
     }
   ],
   "decisions": [
     {
       "id": "DEC-001",
       "title": "Week 1 meeting",
-      "question": "",
       "date": "2026-11-26",
-      "due": "",
       "status": "Closed",
-      "owner": "",
       "notes": "Discussed the research plan and the remaining confidential materials. Confirm the allowed sources when the first real report is available.",
-      "outcome": "",
       "evidence": "Week 1 progress report."
     },
     {
@@ -829,7 +662,8 @@
       "evidence": ""
     }
   ]
-}</script>
+}
+  </script>
   <script id="app">
     'use strict';
 
@@ -2214,4 +2048,6 @@
     $('#brand-mark').innerHTML = ICON('graph');
     window.addEventListener('hashchange', navigate);
     navigate();
-  </script></body></html>
+  </script>
+</body>
+</html>
