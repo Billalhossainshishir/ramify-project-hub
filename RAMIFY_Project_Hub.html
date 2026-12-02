@@ -676,7 +676,8 @@
     const WORKSPACE_KEY = 'ramify-research-hub-v2';
     const REPORTS_FOLDER = 'https://drive.google.com/drive/folders/1stcHC-XuivcsyEkWg4nEZny806uobTlD';
     const SEED = JSON.parse($('#seed').textContent);
-    const published = document.documentElement.dataset.mode === 'published' || location.protocol === 'https:';
+    // Local files are editable, even when downloaded from the published Hub.
+    const published = location.protocol !== 'file:' && (document.documentElement.dataset.mode === 'published' || location.protocol === 'https:');
     const liveSessionEditor = published && document.documentElement.dataset.sessionEditor === 'true';
     let sessionRevision = Number(document.documentElement.dataset.sessionRevision || 0);
     const siteTemplate = published ? null : document.documentElement.cloneNode(true);
@@ -1334,12 +1335,12 @@
           ${panel('Workspace backup', `<div class="panel-body stack">
             <p>Export tasks, milestones, tests, sessions, reports and notes as one JSON file. This file may contain private project data.</p>
             <div class="actions">${button('Export backup', 'export', { style: 'primary' })}
-            ${button('Import backup', 'import')}</div>
-            <p class="muted">Import accepts v1 to v6 backups. It replaces the records in this browser after confirmation.</p>
+            ${published ? '<button class="button" disabled title="Open index.html locally to restore a backup">Restore backup</button>' : button('Restore backup', 'import')}</div>
+            <p class="muted">${published ? 'This is the public read-only snapshot. Download index.html and open it on your computer to restore a backup and edit records.' : 'Restore accepts v1 to v6 JSON backups. It replaces the records in this browser after confirmation.'}</p>
           </div>`)}
           ${panel('Update the live Hub', `<div class="panel-body stack">
-            <p>Download the Hub with your saved records. Replace <strong>site/index.html</strong> on the <strong>main</strong> branch of your private GitHub repo. Cloudflare will update the live link.</p>
-            <div class="actions">${button('Download index.html', 'publish-site', { style: 'primary', icon: 'download' })}</div>
+            <p>${published ? 'Download a local copy of the Hub to edit or restore records on your computer. The live site remains read-only.' : 'Download the Hub with your saved records. Replace the root <strong>index.html</strong> on the <strong>main</strong> branch, then commit and push in GitHub Desktop. GitHub Pages publishes the new snapshot.'}</p>
+            <div class="actions">${published ? '<a class="button primary" href="./index.html" download="index.html">Download index.html</a>' : button('Download index.html', 'publish-site', { style: 'primary', icon: 'download' })}</div>
           </div>`)}
         </div>`;
     }
@@ -1350,7 +1351,7 @@
       $('#navigation').innerHTML = GROUPS.map(([key, label, icon, compact]) =>
         `<a href="#${key}" aria-label="${label}" title="${label}"${key === group ? ' aria-current="page"' : ''}>${ICON(icon)}<span data-short="${compact}">${label}</span></a>`).join('');
       $('#backup-link').innerHTML = `${ICON('backup')}<span>Backup and publish</span>`;
-      $('#backup-link').hidden = published;
+      $('#backup-link').hidden = false;
       $('#backup-link').toggleAttribute('aria-current', group === 'backup');
       $('#top-title').innerHTML = `${ICON('graph')}<span>Research workspace</span>`;
       const page = { overview, tasks: board, roadmap, experiments, decisions, format: recordFormat, hours: timesheet, reports, backup }[route];
@@ -1361,7 +1362,7 @@
     function navigate() {
       if (location.hash === '#content') { $('#content').focus(); return; }
       const hash = location.hash.slice(1);
-      route = Object.hasOwn(ROUTES, hash) && !(published && hash === 'backup') ? hash : 'overview';
+      route = Object.hasOwn(ROUTES, hash) ? hash : 'overview';
       render();
       window.scrollTo(0, 0);
     }
@@ -2034,7 +2035,8 @@
         if (!confirm('Replace the records in this browser with this backup?')) return;
         data = next;
         persist();
-        notify('Backup imported.');
+        render();
+        notify('Backup restored.');
       } catch (err) {
         notify(`Could not import backup. ${err.message}`);
       }
