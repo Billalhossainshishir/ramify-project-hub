@@ -813,8 +813,8 @@
     const REPORTS_FOLDER = 'https://drive.google.com/drive/folders/1stcHC-XuivcsyEkWg4nEZny806uobTlD';
     const SEED = JSON.parse($('#seed').textContent);
     // Local files are editable, even when downloaded from the published Hub.
-    const browserEdit = location.protocol === 'https:' && new URLSearchParams(location.search).get('edit') === '1';
-    const published = !browserEdit && location.protocol !== 'file:' && (document.documentElement.dataset.mode === 'published' || location.protocol === 'https:');
+    const browserEdit = location.protocol === 'https:';
+    const published = false; // Everyone can edit their own browser-local workspace.
     const liveSessionEditor = published && document.documentElement.dataset.sessionEditor === 'true';
     let sessionRevision = Number(document.documentElement.dataset.sessionRevision || 0);
     const siteTemplate = published ? null : document.documentElement.cloneNode(true);
@@ -1472,7 +1472,7 @@
           ${panel('Workspace backup', `<div class="panel-body stack">
             <p>Export tasks, milestones, tests, sessions, reports and notes as one JSON file. This file may contain private project data.</p>
             <div class="actions">${button('Export backup', 'export', { style: 'primary' })}
-            ${published ? '<button class="button" disabled title="Open index.html locally to restore a backup">Restore backup</button>' : button('Restore backup', 'import')}</div>
+            ${published ? '<button class="button" disabled title="Open index.html locally to restore a backup">Restore backup</button>' : button('Restore backup', 'import')}${button('Load latest published data', 'reset-seed')}</div>
             <p class="muted">${published ? 'This is the public read-only snapshot. Open the browser editing link or download index.html and open it on your computer to restore a backup and edit records.' : 'Restore accepts v1 to v6 JSON backups. It replaces the records in this browser after confirmation.'}</p>
           </div>`)}
           ${panel('Update the live Hub', `<div class="panel-body stack">
@@ -1492,7 +1492,7 @@
       $('#backup-link').toggleAttribute('aria-current', group === 'backup');
       $('#top-title').innerHTML = `${ICON('graph')}<span>Research workspace</span>`;
       const page = { overview, tasks: board, roadmap, experiments, decisions, format: recordFormat, hours: timesheet, reports, backup }[route];
-      $('#content').innerHTML = `${browserEdit ? '<p class="info" style="margin-bottom: 14px" role="status"><strong>Browser editing mode.</strong> Changes are stored only in this browser. To share them, download the updated HTML and commit it to GitHub. <a href="./" style="text-decoration: underline">Open read-only site</a>.</p>' : ''}${loadMessage ? `<p class="info" role="status">${E(loadMessage)}</p>` : ''}${page()}`;
+      $('#content').innerHTML = `${browserEdit ? '<p class="info" style="margin-bottom: 14px" role="status">Changes are saved in this browser only. To share updates, use Backup and publish.</p>' : ''}${loadMessage ? `<p class="info" role="status">${E(loadMessage)}</p>` : ''}${page()}`;
       if (route === 'overview') drawHero();
     }
 
@@ -2152,6 +2152,7 @@
       },
       export: () => download(JSON.stringify(data, null, 2), `RAMIFY-backup-${today()}.json`, 'application/json'),
       import: () => { if (!published) $('#backup-import').click(); },
+      'reset-seed': () => { if (!confirm('Replace your browser records with the data embedded in this HTML? Export a backup first if you want to keep your edits.')) return; data = decodeBackup(SEED); persist(); notify('Published records loaded.'); },
       'publish-site': downloadSite,
       'export-excel': exportExcel,
       'download-record-format': () => download(JSON.stringify(RECORD_EXAMPLES, null, 2), 'RAMIFY-record-format-draft-0.1.json', 'application/json'),
