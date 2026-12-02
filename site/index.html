@@ -843,6 +843,8 @@
     const REPORTS_FOLDER = 'https://drive.google.com/drive/folders/1stcHC-XuivcsyEkWg4nEZny806uobTlD';
     const SEED = JSON.parse($('#seed').textContent);
     const published = document.documentElement.dataset.mode === 'published' || location.protocol === 'https:';
+    const liveSessionEditor = published && document.documentElement.dataset.sessionEditor === 'true';
+    let sessionRevision = Number(document.documentElement.dataset.sessionRevision || 0);
     const siteTemplate = published ? null : document.documentElement.cloneNode(true);
     const STATUS = ['To do', 'In progress', 'Waiting', 'Done'];
     const EXPERIMENT_STATUS = ['Planned', 'Running', 'Passed', 'Failed', 'Inconclusive', 'Blocked'];
@@ -1466,7 +1468,7 @@
       const actual = sumHours(rows);
       const target = targetHours(selectedPeriod);
       const finalPeriod = selectedPeriod === LAST_PERIOD;
-      const sessionAction = published ? { label: 'View', icon: 'view' } : { label: 'Edit', icon: 'edit' };
+      const sessionAction = published && !liveSessionEditor ? { label: 'View', icon: 'view' } : { label: 'Edit', icon: 'edit' };
       const actions = `<div class="actions">${button('Export Excel', 'export-excel', { icon: 'download', style: 'primary' })}${addButton('Log a session', 'hours')}</div>`;
       return `${pageHead('Timesheet', 'Work sessions, time by category and progress across the full research period.', actions)}
         ${timeSummary(true)}
@@ -1571,7 +1573,7 @@
       if (!Object.hasOwn(COLLECTION, kind)) return;
       const item = id ? data[kind].find((row) => row.id === id) : null;
       if (id && !item) return;
-      if (published) {
+      if (published && !(liveSessionEditor && kind === 'hours' && item)) {
         if (item) viewRecord(kind, item);
         return;
       }
@@ -1630,7 +1632,7 @@
 
       openDialog(`${item ? 'Edit' : 'New'} ${COLLECTION[kind].label}`, `<form id="record-form">
         <div class="dialog-body">${body}<p id="form-error" class="error" role="alert"></p></div>
-        <div class="dialog-foot">${item ? button('Delete', 'delete', { style: 'danger text' }) : ''}
+        <div class="dialog-foot">${item && !published ? button('Delete', 'delete', { style: 'danger text' }) : ''}
           ${button('Cancel', 'close')}<button type="submit" class="button primary">Save ${COLLECTION[kind].label}</button>
         </div></form>`);
       $('#field-title').focus();
@@ -1708,6 +1710,7 @@
         }
         selectedPeriod = periodFor(values.date);
       }
+      if (published) return saveLiveSession(form, current, values);
       if (kind === 'tasks') values.completed = values.status === 'Done' ? current?.completed || today() : '';
       if (current) Object.assign(current, values);
       else {
@@ -1720,6 +1723,37 @@
       closeDialog();
       persist();
       notify('Saved.');
+    }
+
+    async function saveLiveSession(form, current, values) {
+      const submit = form.querySelector('button[type="submit"]');
+      if (!liveSessionEditor || !current || submit.disabled) return;
+      const feedback = form.querySelector('#form-error');
+      feedback.textContent = '';
+      submit.disabled = true;
+      submit.textContent = 'Saving…';
+      try {
+        const response = await fetch('/api/session', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          redirect: 'error',
+          body: JSON.stringify({ id: current.id, revision: sessionRevision, session: values }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not save the session.');
+        Object.assign(current, result.session);
+        sessionRevision = result.revision;
+        if (form.isConnected && $('#dialog').open) closeDialog();
+        render();
+        notify('Saved to the live Hub.');
+      } catch (failure) {
+        const message = failure instanceof TypeError ? 'Could not reach the Hub. Check your sign-in and try again.' : failure.message;
+        if (form.isConnected && $('#dialog').open) feedback.textContent = message;
+        else notify(message);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Save session';
+      }
     }
 
     function move(taskId, status, returnFocus = false) {
@@ -2065,7 +2099,9 @@
 
     $('#dialog').addEventListener('submit', (event) => {
       event.preventDefault();
-      if (!published && event.target.id === 'record-form') saveRecord(event.target);
+      if (event.target.id === 'record-form' && (!published || (liveSessionEditor && editedRecord?.kind === 'hours' && editedRecord.id))) {
+        saveRecord(event.target);
+      }
     });
 
     document.addEventListener('input', (event) => {
